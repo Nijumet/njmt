@@ -2464,10 +2464,11 @@ function coOff(){$('#fly').classList.remove('co')}
 function coCam(F,co,w,h){const cb=co.cb,H=cb*.5,ca=co.ca,fx_=Math.sin(ca),fy_=-Math.cos(ca);
  return{cb,H,ca,fx:fx_,fy:fy_,rx:Math.cos(ca),ry:Math.sin(ca),x:F.x-fx_*cb,y:F.y-fy_*cb,w,h,f:w*.8,cx:w/2,hor:h*.36,near:30,zmax:Math.max(4200,cb*14)}}
 // draw a world-space drawing function as a tilted billboard standing on the ground plane
-function coBB(c,cam,x,y,hg,boost,fn){const dx=x-cam.x,dy=y-cam.y,z=dx*cam.fx+dy*cam.fy;if(z<cam.near||z>cam.zmax*1.1)return false;
- const xl=dx*cam.rx+dy*cam.ry,k=cam.f/z,sx=cam.cx+xl*k;if(Math.abs(sx-cam.cx)>cam.w*.9)return false;
+function coBB(c,cam,x,y,hg,boost,fn,rad){rad=rad||0;const dx=x-cam.x,dy=y-cam.y,z=dx*cam.fx+dy*cam.fy;if(z<cam.near||z>cam.zmax*1.7)return false;
+ const xl=dx*cam.rx+dy*cam.ry,k=cam.f/z,sx=cam.cx+xl*k;if(Math.abs(sx-cam.cx)-rad*k>cam.w*.9)return false;
  const sy=cam.hor+(cam.H-hg)*k,tl=clamp(1.25*cam.H/z,.34,.7);
  c.save();c.translate(sx,sy);c.scale(k*boost,k*boost*tl);c.rotate(-cam.ca);c.translate(-x,-y);fn(c);c.restore();return true}
+function coLabel(c,cam,x,y,hg,txt,col){if(!txt)return;const p=coPr(cam,x,y,hg);if(!p||p[2]>cam.zmax*1.5||p[0]<-40||p[0]>cam.w+40)return;c.save();c.globalAlpha=clamp(1.3-p[2]/(cam.zmax*1.5),.35,1);c.fillStyle=col;c.font='8px "Courier New"';c.textAlign='center';c.fillText(txt,p[0],p[1]-6);c.restore()}
 function coPr(cam,x,y,hg){const dx=x-cam.x,dy=y-cam.y,z=dx*cam.fx+dy*cam.fy;if(z<cam.near)return null;const k=cam.f/z;return[cam.cx+(dx*cam.rx+dy*cam.ry)*k,cam.hor+(cam.H-(hg||0))*k,z,k]}
 function coSeg(c,cam,x1,y1,x2,y2){let z1=(x1-cam.x)*cam.fx+(y1-cam.y)*cam.fy,z2=(x2-cam.x)*cam.fx+(y2-cam.y)*cam.fy;if(z1<cam.near&&z2<cam.near)return;
  let a=(x1-cam.x)*cam.rx+(y1-cam.y)*cam.ry,b=(x2-cam.x)*cam.rx+(y2-cam.y)*cam.ry;
@@ -2587,8 +2588,11 @@ function coPlanet(c,cam,p,F){const dx=p.x-cam.x,dy=p.y-cam.y,zc=dx*cam.fx+dy*cam
  if(zc+p.r<cam.near||d-p.r>cam.zmax*2.2)return;if(zc>0&&Math.abs(xc)-p.r*1.3-(p.atm||0)>zc*cam.cx/cam.f*1.15)return;
  const base=coRGB(p.col||'#556677'),hd=Math.min(p.r*.7,1100),N=p.r>900?56:40,RN=11,W2=[255,255,255],K=[8,10,28];
  if(p.atm||p.home){const sk=p.sky||[110,180,255];coPoly(c,cam,coRing(cam,p.x,p.y,p.r+(p.atm||700)*.9,0,N),'rgba('+sk[0]+','+sk[1]+','+sk[2]+',.16)')}
+ // lower hemisphere: mirrored below the ground plane so the gunner sees the whole globe (darker, underside shading)
+ for(let i=0;i<RN;i++){const th=i/RN*1.5708,cs=Math.cos(th),sn=Math.sin(th);
+  coPoly(c,cam,coRing(cam,p.x,p.y,p.r*cs,-hd*sn,N),coMix(base.map((v,q)=>v+(K[q]-v)*(.5+.3*sn)),W2,.02+.06*(1-sn)),i==0?'rgba(255,255,255,.12)':null,i==0?1:0)}
  for(let i=0;i<RN;i++){const th=i/RN*1.5708,cs=Math.cos(th),sn=Math.sin(th),lit=.04+.36*sn;
-  coPoly(c,cam,coRing(cam,p.x,p.y,p.r*cs,hd*sn,N),coMix(coMix(base,K,.42*(1-sn)),W2,lit),i==0?'rgba(255,255,255,.28)':null,i==0?1.5:0)}
+  coPoly(c,cam,coRing(cam,p.x,p.y,p.r*cs,hd*sn,N),coMix(base.map((v,q)=>v+(K[q]-v)*.42*(1-sn)),W2,lit),i==0?'rgba(255,255,255,.28)':null,i==0?1.5:0)}
  const ap=coPr(cam,p.x,p.y,hd);
  if(ap){const rr=Math.min(cam.w,p.r*ap[3]*.9);if(rr>3){c.save();const g=c.createRadialGradient(ap[0]-rr*.25,ap[1]-rr*.15,0,ap[0]-rr*.25,ap[1]-rr*.15,rr);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(ap[0]-rr*1.3,ap[1]-rr*1.3,rr*2.6,rr*2.6);c.restore()}
   if(ap[2]<cam.zmax*1.2&&p.name){c.fillStyle='rgba(200,215,255,.75)';c.font='9px "Courier New"';c.textAlign='center';c.fillText(p.name,ap[0],ap[1]-4)}}}
@@ -2601,21 +2605,18 @@ function coGround(c,cam){const GS=Math.max(200,Math.round(cam.cb*1.1/100)*100),N
 function coDraw(){const F=G,W=WLD,co=F.co,cam=co&&co.cam;if(!cam||!fc2.width)return;const c=f2,w=fc2.width,h=fc2.height,T=F.t,hor=cam.hor;
  let bi=-1,sk=[90,169,230];for(const p of W.pl){if(!p.atm)continue;const i=1-clamp((Math.hypot(F.x-p.x,F.y-p.y)-p.r)/(p.atm*2.6),0,1);if(i>bi){bi=i;sk=p.sky||[90,169,230]}}const tt=bi<0?1:1-bi;
  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
- // sky
- let g=c.createLinearGradient(0,0,0,hor);const sp0=[4,6,15],sp1=[30,38,98],top=[sk[0]*.5,sk[1]*.5,sk[2]*.6+20],hz=sk;
- g.addColorStop(0,coMix(top,sp0,tt));g.addColorStop(1,coMix(hz,sp1,tt));c.fillStyle=g;c.fillRect(0,0,w,hor+1);
- c.save();c.beginPath();c.rect(0,0,w,hor+1);c.clip();
- NEB.forEach(n=>{const b=coAng(n[0]*6.283-cam.ca),sx=cam.cx+b*cam.f,sy=hor-n[1]*hor*.8,rr=n[2]*.45;if(Math.abs(sx-cam.cx)>cam.w*.9)return;c.globalAlpha=tt;const gg=c.createRadialGradient(sx,sy,0,sx,sy,rr);gg.addColorStop(0,'rgba('+n[3]+',.22)');gg.addColorStop(1,'rgba('+n[3]+',0)');c.fillStyle=gg;c.fillRect(sx-rr,sy-rr,rr*2,rr*2)});
- for(const s of co.stars){const b=coAng(s.b-cam.ca),sx=cam.cx+b*cam.f;if(Math.abs(sx-cam.cx)>cam.w*.6)continue;c.globalAlpha=(.25+.75*tt)*(.45+.55*Math.abs(Math.sin(T*(.4+s.s*1.6)+s.s*40)));c.fillStyle=s.s<.15?'#ffd9b0':s.s>.85?'#b8d4ff':'#fff';const z=s.s>.8?2:1;c.fillRect(sx|0,(hor-s.e*hor*.97)|0,z,z)}
- c.restore();c.globalAlpha=1;
- // ground
- g=c.createLinearGradient(0,hor,0,h);g.addColorStop(0,coMix(hz,[26,34,88],tt));g.addColorStop(.18,coMix([sk[0]*.35,sk[1]*.35,sk[2]*.4],[10,13,36],tt));g.addColorStop(1,coMix([sk[0]*.12,sk[1]*.12,sk[2]*.15],[3,4,12],tt));c.fillStyle=g;c.fillRect(0,hor,w,h-hor);
+ // background: the same star field and nebulae as the pilot's view
+ c.fillStyle='rgb('+(7+(sk[0]-7)*(1-tt)|0)+','+(9+(sk[1]-9)*(1-tt)|0)+','+(20+(sk[2]-20)*(1-tt)|0)+')';c.fillRect(0,0,w,h);drawSky(c,F,w,h,tt);
  c.save();c.translate((Math.random()-.5)*F.shake*S.set.shake*.5,(Math.random()-.5)*F.shake*S.set.shake*.5);
- coGround(c,cam);
  // scene objects sorted far to near
  const items=[],add=(z,fn)=>items.push([z,fn]),R=cam.zmax;
  for(const p of W.pl){const zc=(p.x-cam.x)*cam.fx+(p.y-cam.y)*cam.fy;add(zc+p.r,()=>coPlanet(c,cam,p,F))}
  for(const b of W.bh||[]){const z=(b.x-cam.x)*cam.fx+(b.y-cam.y)*cam.fy;if(z>0&&z<R*2)add(z,()=>{try{coBB(c,cam,b.x,b.y,0,1,cc=>drawBH(cc,b,F,R*2))}catch(e){}})}
+ const FR_=R*1.6;
+ for(const p of W.pl){if(!p.sf)continue;for(const f of p.sf){const[fx_,fy_]=sfPos(p,f,0),z=(fx_-cam.x)*cam.fx+(fy_-cam.y)*cam.fy;if(z>0&&z<FR_)add(z,()=>{const q=Object.assign({},p,{sf:[f]});coBB(c,cam,fx_,fy_,0,1.7,cc=>{try{drawSF(cc,q,F,1e9)}catch(e){}});coLabel(c,cam,fx_,fy_,40,f.name,S.ow.disc[f.id]?'#8d98c2':'#ffd166')})}}
+ for(const o of W.poi||[]){const z=(o.x-cam.x)*cam.fx+(o.y-cam.y)*cam.fy,d=Math.hypot(o.x-F.x,o.y-F.y);
+  if(d<o.r&&(o.t=='neb'||o.t=='storm')){c.fillStyle=o.t=='storm'?'rgba(90,60,200,.16)':(o.sub=='heal'?'rgba(255,120,200,.12)':'rgba(90,255,170,.12)');c.fillRect(0,0,w,h)}
+  if(z>0&&z<FR_)add(z+o.r*.5,()=>{coBB(c,cam,o.x,o.y,o.t=='ring'||o.t=='worm'||o.t=='whale'?o.r*.25:4,1,cc=>{try{drawPoi(cc,o,F,1e9)}catch(e){}},o.r);coLabel(c,cam,o.x,o.y,Math.min(o.r*.5,160),o.name,(typeof POIC!='undefined'&&POIC[o.t])||'#ffd166')})}
  for(const s of W.st){const z=(s.x-cam.x)*cam.fx+(s.y-cam.y)*cam.fy;if(z>0&&z<R)add(z,()=>coBB(c,cam,s.x,s.y,s.r*.3,1,cc=>drawStation(cc,s,F)))}
  for(const q of W.ast){const z=(q.x-cam.x)*cam.fx+(q.y-cam.y)*cam.fy;if(z>0&&z<R)add(z,()=>coBB(c,cam,q.x,q.y,q.r*.7,1,cc=>drawAst(cc,q)))}
  for(const q of W.pk){if(q.got)continue;const z=(q.x-cam.x)*cam.fx+(q.y-cam.y)*cam.fy;if(z>0&&z<R*.8)add(z,()=>coBB(c,cam,q.x,q.y,10,1.5,cc=>drawPk(cc,q,T)))}
@@ -2623,11 +2624,9 @@ function coDraw(){const F=G,W=WLD,co=F.co,cam=co&&co.cam;if(!cam||!fc2.width)ret
    c.save();c.globalCompositeOperation='lighter';const gg=c.createRadialGradient(p[0],p[1],0,p[0],p[1],r*2.4);gg.addColorStop(0,col);gg.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=fl?.3:.7;c.fillStyle=gg;c.fillRect(p[0]-r*2.4,p[1]-r*2.4,r*4.8,r*4.8);c.restore();
    c.fillStyle=fl?'#fff':col;c.strokeStyle='#0a0e1c';c.lineWidth=1.5;c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill();c.stroke();c.fillStyle='#0a0e1c';c.font='bold '+Math.max(8,r*1.3|0)+'px "Courier New"';c.textAlign='center';c.fillText(COORB[o.t][1],p[0],p[1]+r*.45)})}
  for(const e of W.en||[]){if(e.hp<=0)continue;const z=(e.x-cam.x)*cam.fx+(e.y-cam.y)*cam.fy;if(z>cam.near&&z<R){add(z,()=>{const hg=e.r*.8+Math.sin(T*2+e.x*.01)*e.r*.1,pg=coPr(cam,e.x,e.y,0);
-   if(pg){c.fillStyle='rgba(0,0,0,.32)';c.beginPath();c.ellipse(pg[0],pg[1],e.r*pg[3]*1.1,e.r*pg[3]*.35,0,0,7);c.fill()}
    const bo=e.r<30?1.6:1.25;coBB(c,cam,e.x,e.y,hg,bo,()=>coEnemy(c,e));
    if(e.hp<e.max){const p=coPr(cam,e.x,e.y,hg);if(p){const bw=Math.max(14,e.r*p[3]*2.4);c.fillStyle='#0008';c.fillRect(p[0]-bw/2,p[1]-e.r*p[3]*1.3-8,bw,3);c.fillStyle='#ff5d5d';c.fillRect(p[0]-bw/2,p[1]-e.r*p[3]*1.3-8,bw*Math.max(0,e.hp/e.max),3)}}})}}
- {const sg=coPr(cam,F.x,F.y,0);add(cam.cb,()=>{if(sg){c.fillStyle='rgba(0,0,0,.38)';c.beginPath();c.ellipse(sg[0],sg[1],F.rad*sg[3]*1.15,F.rad*sg[3]*.4,0,0,7);c.fill()}
-  coBB(c,cam,F.x,F.y,F.rad*.3,1,()=>coShip(c,F))})}
+ {add(cam.cb,()=>{coBB(c,cam,F.x,F.y,F.rad*.3,1,()=>coShip(c,F))})}
  items.sort((a,b)=>b[0]-a[0]);for(const it of items)it[1]();
  // projectiles and effects on top
  c.lineCap='round';
@@ -2645,8 +2644,6 @@ function coDraw(){const F=G,W=WLD,co=F.co,cam=co&&co.cam;if(!cam||!fc2.width)ret
  for(let i=0,n=F.pt.length;i<n;i++){const q=F.pt[i],p=coPr(cam,q.x,q.y,6);if(!p)continue;const a=clamp(q.l/q.m,0,1);c.globalAlpha=a*.85;c.fillStyle=q.c;const r=clamp(q.s*(.6+.9*a)*p[3]*1.1,.8,5);c.fillRect(p[0]-r,p[1]-r,r*2,r*2)}
  c.globalAlpha=1;c.globalCompositeOperation='source-over';
  c.restore();
- // distance haze along the horizon
- g=c.createLinearGradient(0,hor-4,0,hor+h*.16);g.addColorStop(0,coMix(hz,[30,38,98],tt).replace('rgb','rgba').replace(')',',.55)'));g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,hor-4,w,h*.16+4);
  if(co.flash>0){c.fillStyle='rgba(255,255,255,'+co.flash*1.4+')';c.fillRect(0,0,w,h)}
  coHud(c,F,W,co,cam)}
 
