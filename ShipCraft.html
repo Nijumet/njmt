@@ -63,7 +63,7 @@ h2{color:var(--org);margin:18px 0 8px}
 <div id="build" class="scr on">
 <aside id="parts"><div id="pfind"><input id="psearch" type="text" placeholder="Search parts ( / )" autocomplete="off" spellcheck="false" aria-label="Search parts"><button id="pclear" title="Clear search (Esc)" aria-label="Clear search">✕</button></div><div id="tabs"></div><div id="pbar"><select id="psort" aria-label="Sort parts"><option value="">Sort: default</option><option value="name">Sort: name</option><option value="price">Sort: price</option><option value="mass">Sort: lightest</option><option value="hp">Sort: toughest</option><option value="thrust">Sort: thrust</option></select><button id="pview"></button></div><div id="pcount" class="dim"></div><div id="plist"></div><div id="ptools"><button id="erase" title="Erase tool (or right-click a part)">Erase</button><button id="selbtn" title="Select tool: drag a box">Select box</button></div><div id="selpad" style="display:none;margin-top:6px"><span class="dim" id="selnote">Drag a box over your build.</span><div style="display:flex;gap:5px;margin-top:5px"><button id="selDup" style="flex:1" title="Ctrl+D">Duplicate</button><button id="selDel" style="flex:1" title="Delete">Delete</button><button id="selClr" style="flex:1" title="Esc">Deselect</button></div></div><div id="mvpad"><span class="dim" id="mvnote">Move whole ship</span><button data-mv="0,-1" style="grid-area:u" title="Move up">▲</button><button data-mv="-1,0" style="grid-area:l" title="Move left">◀</button><button data-mv="1,0" style="grid-area:r" title="Move right">▶</button><button data-mv="0,1" style="grid-area:d" title="Move down">▼</button></div><div id="pinfo"></div></aside>
 <main><canvas id="bc"></canvas></main>
-<aside id="stats"><div id="st"></div><div id="warns"></div><select id="msel"></select><div id="paxinfo"></div><button class="go" id="launch">LAUNCH</button><button id="owgo" style="width:100%;border-color:var(--mint);color:var(--mint);font-weight:bold;padding:8px">OPEN WORLD</button><div id="owinfo" class="dim" style="font-size:11px;margin:4px 0"></div><button id="owco" style="width:100%;border-color:var(--org);color:var(--org);font-weight:bold;padding:8px" title="Split screen: player 1 flies, player 2 runs the weapons">2 PLAYER CO-OP</button><div id="coinfo" class="dim" style="font-size:11px;margin:4px 0"></div><button id="owNew" style="width:100%;font-size:11px">New galaxy</button><div style="display:flex;gap:6px"><button id="exp" style="flex:1">Export ship</button><button id="imp" style="flex:1">Import ship</button></div><button id="clear" style="width:100%">Clear pad</button></aside>
+<aside id="stats"><div id="st"></div><div id="warns"></div><select id="msel"></select><div id="paxinfo"></div><button class="go" id="launch">LAUNCH</button><button id="owgo" style="width:100%;border-color:var(--mint);color:var(--mint);font-weight:bold;padding:8px">OPEN WORLD</button><div id="owinfo" class="dim" style="font-size:11px;margin:4px 0"></div><button id="owco" style="width:100%;border-color:var(--org);color:var(--org);font-weight:bold;padding:8px" title="Split screen: player 1 flies, player 2 runs the weapons">2 PLAYER CO-OP</button><div id="coinfo" class="dim" style="font-size:11px;margin:4px 0"></div><button id="spgo" style="width:100%;border-color:#5fd4ff;color:#5fd4ff;font-weight:bold;padding:8px" title="Two players race custom ships on limited keys">STELLAR SPEEDSTERS</button><div id="spinfo" class="dim" style="font-size:11px;margin:4px 0">2 player race: 6 checkpoints, limited keys.</div><button id="owNew" style="width:100%;font-size:11px">New galaxy</button><div style="display:flex;gap:6px"><button id="exp" style="flex:1">Export ship</button><button id="imp" style="flex:1">Import ship</button></div><button id="clear" style="width:100%">Clear pad</button></aside>
 </div>
 <div id="fly" class="scr"><canvas id="fc"></canvas><canvas id="fc2"></canvas><div id="codiv"></div>
 <div id="hud"><div>Fuel <div class="bar"><div id="hFuel"></div></div></div><div class="row"><span>Speed</span><b id="hSpd"></b></div><div class="row"><span>Altitude</span><b id="hAlt"></b></div><div class="row"><span>Damage</span><b id="hDmg"></b></div><div class="row"><span>Cargo</span><b id="hCar"></b></div><div class="row"><span>Throttle</span><b id="hThr"></b></div><div class="row"><span>Shield</span><b id="hSh"></b></div><div class="row" id="rHeat" style="display:none"><span>Heat</span><b id="hHeat"></b></div><p id="hX" style="margin:4px 0 0;color:var(--dim);font-size:12px"></p><p id="hObj" style="margin:6px 0 0;color:var(--org)"></p></div>
@@ -975,6 +975,7 @@ function helpHTML(){const K=kl,sec=(id,title,body)=>'<details data-h="'+id+'"'+(
  +(skUnlocked()?sec('r','Skiff',"<ul><li>The Skiff is a tiny craft with infinite fuel and limited cargo space.</li><li>Skiff Run, from the builder, lets you fly it alone: mine, grab loot and sell it at stations or the port. "+K('end')+" ends the run.</li><li>The Skiff menu sells engine, handling, hold and pickup upgrades. They also apply to the port skiff.</li></ul>"):'')
  +sec('o','Open World',"<ul><li>Fly an endless galaxy of planets, stations and asteroids.</li><li>Discover places, mine ore and sell cargo at stations.</li><li>Rare hostile groups roam far from home (red radar dots).</li><li>Planets hide wrecks, ruins, crystal fields, geysers (free lift), glow gardens (hull repair), camps, craters and radio beacons (decode one to get a far target). Space holds derelicts, ion storms (shield drain, gems inside), fuel and mending nebulae, void whales, wormholes (one way), pirate hoards, ancient rings, ore-rich rocks and loose supply crates.</li><li>Relics (from ancient ruins, rings and other finds) turn into one of 25 collectible relics when sold at a station or landed with. See the Relics tab to view and show off your collection.</li><li>Look for glowing purple monuments on planets (and very rarely moons). Each holds a redemption code for the Codes tab.</li><li>"+K('nav')+" cycles nav targets, "+K('home')+" targets home.</li><li>There is a special port on the home planet. Land on it to take control of a small skiff, and press "+K('skret')+" to return to your ship.</li><li>New galaxy, in the builder, makes a fresh map and forgets your discoveries.</li></ul>")
  +sec('m','Missions, Shop and Gallery',"<ul><li>Finish missions (some have enemies that shoot back) to earn credits and buy sillier parts.</li><li>Your design is rebuilt for free after every flight.</li><li>Pick a mission from the list in the builder. Goals include altitude, speed, collecting, mining, survival, heat, landing, combat and more. Some limit your part count.</li><li>The Shop also sells skins: new looks for parts you own, each with a very slight stat boost.</li><li>Relics can be shown off from the Relics tab, as a picture you can save or text you can copy.</li><li>The Gallery lists ready-made builds. Grayed-out ones tell you which grid size or parts to unlock.</li></ul>")
+ +sec('sp','Stellar Speedsters',"<ul><li>Press STELLAR SPEEDSTERS in the builder for a 2 player race.</li><li>Each player designs a ship on the same square grid. Player 1 may only use W A S D Q E X, player 2 only I J K L U O and comma.</li><li>Parts that need other keys (wheels, pistons, parachutes, brakes) will not work, so design around your keys.</li><li>Race split screen through an open galaxy to hit 6 checkpoints first. Ships collide. If you wreck, you respawn at your last checkpoint.</li><li>Your normal save is never changed by this mode.</li></ul>")
  +sec('cc','2 Player co-op',"<ul><li>Press 2 PLAYER CO-OP in the builder. Same ship, same open world, but with more planets, enemy camps and endless waves.</li><li>Player 1 (left screen) flies with the normal keys. Player 2 (right screen) runs the weapons from a Star Fox style 3D view that looks where the ship points.</li><li>Player 2: move the mouse to aim, hold left click for guns, right click for missiles, middle click (or the comma key) for a Nova bomb once its meter is full. Arrow keys plus . and / work too, and a gamepad works (stick, trigger, bumper).</li><li>Auto-turrets switch off in co-op. Autocannons, lasers, arc coils and missile pods fire when Player 2 does. Every ship also has a free twin blaster and rocket tube.</li><li>Player 2 can only shoot what is in front of the ship, so Player 1 has to turn to face the enemies. The orange wedge on the left screen shows what Player 2 can see.</li><li>Destroyed enemies sometimes drop orbs: green patches the hull, blue refuels, gold gives the gunner Overdrive. Fly into them.</li><li>If your ship has wheels, the arrow keys drive them. Rebind the wheel keys in Settings if Player 2 wants the arrow keys.</li></ul>")
 +sec('s','Sound and settings',"<ul><li>Every part makes its own sound while it is working: engines, lasers, turrets, brakes and more.</li><li>Use the sliders above for volume, and the key binds above to change any control.</li></ul>")}
 function settings(sec){show('set');const s=S.set,y=$('#set').scrollTop;
@@ -2705,6 +2706,294 @@ function coopRes(F){const co=F.co;if(!co)return'';const m=Math.floor(F.t/60),s=M
 function coInfo(){const el=$('#coinfo');if(!el)return;el.textContent=S.coBest&&S.coBest.w?'Best: wave '+S.coBest.w+' · '+S.coBest.k+' kills':'P1 flies (keyboard), P2 gunner (mouse).'}
 {const st0=stats;stats=function(){st0.apply(this,arguments);coInfo()}}
 {const sh1=show;show=function(id){if(id!='fly')coOff();sh1(id)}}
+
+// ---------- STELLAR SPEEDSTERS: 2 player race ----------
+// Each player designs a ship on the same square grid, then both race through the same seeded open world to 6 checkpoints.
+// Every ship runs in its OWN copy of the galaxy (same seed, so planets and stations match) and the engine is stepped once per
+// player with the globals swapped in. Ships collide through a small physics layer after each step.
+// P1 may only use W A S D Q E X and P2 only I J K L U O; their keys are translated into the normal flight bindings.
+const SPD={on:0,run:0,N:7,all:1,items:[[],[]],F:[null,null],W:[null,null],keys:[{},{}],cur:-1,real:null,who:0,quiet:0,
+ prog:[0,0],split:[[],[]],fin:[null,null],res:[null,null],wr:[0,0],toast:[null,null],cps:[],t:0,cd:0,goT:0,paused:0,endT:0,win:-1,
+ last:0,raf:0,seed:0,stuck:[0,0],dry:[0,0],top:[0,0],hitCd:0,start:[null,null],phase:''};
+const SPK=[{KeyW:'thrust',KeyS:'reverse',KeyA:'left',KeyD:'right',KeyQ:'blink',KeyE:'emp',KeyX:'stage'},
+ {KeyI:'thrust',KeyK:'reverse',KeyJ:'left',KeyL:'right',KeyU:'blink',KeyO:'emp',Comma:'stage'}];
+const SPN=['P1','P2'],SPCOL=['#ff9f43','#5fd4ff'],SPKT=['W A S D Q E X','I J K L U O ,'],
+ SPKD=['W thrust \u00b7 A/D turn \u00b7 S reverse \u00b7 Q blink \u00b7 E EMP \u00b7 X stage','I thrust \u00b7 J/L turn \u00b7 K reverse \u00b7 U blink \u00b7 O EMP \u00b7 , stage'];
+const spAll=()=>new Proxy({},{get:(t,k)=>typeof k=='string'?1:undefined,has:()=>true});
+const spFmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
+// the save file must never be touched while a race session is using a cloned save
+{const si0=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(SPD.on&&k=='shipcraft1')return;return si0.apply(this,arguments)}}
+
+// ----- global swapping -----
+function spIn(p){SPD.cur=p;G=SPD.F[p];WLD=SPD.W[p];keys=SPD.keys[p];S.items=SPD.items[p]}
+function spOut(){SPD.cur=-1;G=SPD.F[0];WLD=SPD.W[0];keys=SPD.keys[0];S.items=SPD.items[0]}
+function spToast(p,s,t){SPD.toast[p]={s,t:t||2.6}}
+{const m0=msg;msg=function(s){if(SPD.on&&(SPD.run||SPD.quiet)){if(SPD.run&&SPD.cur>=0)spToast(SPD.cur,String(s));return}m0(s)}}
+{const ef0=endFlight;endFlight=function(why){if(!SPD.on)return ef0(why);if(SPD.run&&SPD.cur>=0)spWreck(SPD.cur,String(why).replace('Rocket destroyed','Ship destroyed'))}}
+// no hostiles in a race: the galaxy is the course
+{const ou0=owUpdate;owUpdate=function(F,W){ou0(F,W);if(SPD.on){W.en.length=0;W.eb.length=0;if(W.ch)for(const c of W.ch.values())c.en.length=0}}}
+{const rz0=resize;resize=function(){if(SPD.on&&SPD.run){const w=Math.max(200,innerWidth/4|0),h=Math.max(240,innerHeight/2|0);if(fc.width!=w||fc.height!=h||fc2.width!=w||fc2.height!=h){fc.width=w;fc.height=h;fc2.width=w;fc2.height=h}}else rz0()}}
+{const co0=coOff;coOff=function(){co0();$('#fly').classList.remove('spd')}}
+
+// ----- course: six checkpoints, each tucked beside a planet so the planets shape the racing line -----
+function spCourse(seed){
+ const W0=genOW(),pls=[];
+ for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++){const ch=genChunk(a,b,W0);for(const p of ch.pl)if(!p.orb&&!p.moon)pls.push(p)}
+ const R=mulb(hsh(seed,91,7)),cps=[],used=new Set(),CR=270;
+ const clear=(x,y)=>Math.hypot(x,y-3000)>3000+700+CR&&pls.every(p=>Math.hypot(x-p.x,y-p.y)>p.r+(p.atm||0)+CR);
+ let px=0,py=0,hd=-1.5708+(R()-.5)*1.4;
+ for(let i=0;i<6;i++){
+  const want=5000+R()*3800;let best=null,bs=1e18;
+  for(const p of pls){if(used.has(p))continue;const dx=p.x-px,dy=p.y-py,d=Math.hypot(dx,dy);if(d<2800)continue;
+   const an=Math.atan2(dy,dx),df=Math.abs(Math.atan2(Math.sin(an-hd),Math.cos(an-hd))),sc=Math.abs(d-want)+Math.max(0,df-1.7)*9000+R()*700;
+   if(sc>=bs)continue;
+   const ux=-dx/d,uy=-dy/d,off=p.r+(p.atm||0)+430,sg0=R()<.5?1:-1;
+   for(const sg of[sg0,-sg0]){const x=p.x+(-uy*sg)*off,y=p.y+(ux*sg)*off;if(clear(x,y)){best={p,x,y};bs=sc;break}}}
+  let x,y;
+  if(best){x=best.x;y=best.y;used.add(best.p)}
+  else{for(let t=0;t<60;t++){const an=hd+(R()-.5)*1.6,d=want*(.6+R()*.5);x=px+Math.cos(an)*d;y=py+Math.sin(an)*d;if(clear(x,y))break}}
+  cps.push({x,y,r:CR,n:i+1,name:'Checkpoint '+(i+1)});hd=Math.atan2(y-py,x-px);px=x;py=y}
+ return cps}
+
+// ----- building a ship in a fresh copy of the galaxy -----
+function spMake(p){
+ const kg=G,kw=WLD,ki=S.items;SPD.quiet=1;S.items=SPD.items[p];
+ try{launch(1)}finally{cancelAnimationFrame(raf);SPD.quiet=0}
+ const F=G,W=WLD;S.items=ki;G=kg;WLD=kw;
+ F.coop=1;F.sk=null;F.t=SPD.t;F.nav=SPD.cps[SPD.prog[p]]||null;W.en.length=0;W.eb.length=0;
+ SPD.F[p]=F;SPD.W[p]=W;return F}
+function spPlace(F,x,y,a){F.x=x;F.y=y;F.a=a;F.vx=F.vy=F.w=0;F.px=x;F.py=y}
+function spStartPos(){
+ const A=SPD.F[0],B=SPD.F[1],xs=[-(A.rad+24),B.rad+24],surf=x=>3000-Math.sqrt(9e6-x*x);
+ [A,B].forEach((F,i)=>{const x=xs[i],y=F.y+surf(x);spPlace(F,x,y,Math.atan2(x,3000-surf(x)));SPD.start[i]={x,y,a:F.a}})}
+function spWreck(p,why){if(SPD.res[p]||SPD.fin[p]!=null||SPD.cd>0)return;SPD.res[p]={t:3.2,why};SPD.wr[p]++;spToast(p,'WRECKED: '+why,3.2)}
+function spRespawn(p){
+ const k=SPD.prog[p];let x,y,a;
+ if(k>0){const c=SPD.cps[k-1],n=SPD.cps[k]||c;x=c.x;y=c.y;a=Math.atan2(n.x-c.x,-(n.y-c.y))}else{const s=SPD.start[p];x=s.x;y=s.y;a=s.a}
+ const F=spMake(p);spPlace(F,x,y,a);if(k>0){F.y=y}else{F.y=y}
+ F.phase=2.5;SPD.res[p]=null;SPD.stuck[p]=0;SPD.dry[p]=0;spToast(p,k>0?'Back on the course from checkpoint '+k:'Back on the pad',2.4)}
+
+// ----- ship vs ship -----
+function spCollide(){
+ const A=SPD.F[0],B=SPD.F[1];if(!A||!B||SPD.res[0]||SPD.res[1])return;
+ if(Math.hypot(B.x-A.x,B.y-A.y)>A.rad+B.rad+40)return;
+ let n=0,sx=0,sy=0,nx=0,ny=0,pen=0;const ha=[],hb=[];
+ for(const p of A.parts){if(!p.alive)continue;const pr=Math.max(p.d.w,p.d.h)*CELL*.5;
+  for(const q of B.parts){if(!q.alive)continue;const qr=Math.max(q.d.w,q.d.h)*CELL*.5,ex=q.wx-p.wx,ey=q.wy-p.wy,d=Math.hypot(ex,ey)||.01,ov=pr+qr-d;
+   if(ov>0){n++;sx+=(p.wx+q.wx)/2;sy+=(p.wy+q.wy)/2;nx+=ex/d;ny+=ey/d;if(ov>pen)pen=ov;ha.push(p);hb.push(q)}}}
+ if(!n)return;
+ let nl=Math.hypot(nx,ny);if(nl<1e-3){nx=B.x-A.x;ny=B.y-A.y;nl=Math.hypot(nx,ny)||1}nx/=nl;ny/=nl;
+ const cx=sx/n,cy=sy/n,rax=cx-A.x,ray=cy-A.y,rbx=cx-B.x,rby=cy-B.y,ia=1/A.m,ib=1/B.m,tot=ia+ib,sep=Math.min(pen,40)*.6+.5;
+ A.x-=nx*sep*ia/tot;A.y-=ny*sep*ia/tot;B.x+=nx*sep*ib/tot;B.y+=ny*sep*ib/tot;
+ const vn=((B.vx-B.w*rby)-(A.vx-A.w*ray))*nx+((B.vy+B.w*rbx)-(A.vy+A.w*rax))*ny;
+ if(vn>=0)return;
+ const ca=rax*ny-ray*nx,cb=rbx*ny-rby*nx,den=ia+ib+ca*ca/A.I+cb*cb/B.I,j=-1.5*vn/den;
+ A.vx-=nx*j*ia;A.vy-=ny*j*ia;A.w-=ca*j/A.I;B.vx+=nx*j*ib;B.vy+=ny*j*ib;B.w+=cb*j/B.I;
+ const sp=-vn;
+ if(sp>45&&SPD.hitCd<=0){SPD.hitCd=.15;const dmg=(sp-45)*.2,fa=2*B.m/(A.m+B.m),fb=2*A.m/(A.m+B.m);
+  const hit=(F,list,k)=>{const i=SPD.F.indexOf(F);spIn(i);burst(cx,cy,'#ffffff',8,150);F.shake=Math.max(F.shake,Math.min(14,sp*.05));
+   if(!(F.phase>0))for(let u=0;u<Math.min(3,list.length);u++)hurt(list[(Math.random()*list.length)|0],dmg*k);spOut()};
+  hit(A,ha,fa);hit(B,hb,fb)}}
+
+// ----- race flow -----
+function spPass(p,F,cp){
+ SPD.prog[p]++;SPD.split[p].push(SPD.t);burst(cp.x,cp.y,SPCOL[p],26,210);try{SFX.play('chime')}catch(e){}
+ const nx=SPD.cps[SPD.prog[p]];F.nav=nx||null;
+ if(!nx){SPD.fin[p]=SPD.t;spToast(p,'FINISH! '+spFmt(SPD.t),5);if(SPD.win<0){SPD.win=p;SPD.endT=5}}
+ else spToast(p,'CHECKPOINT '+SPD.prog[p]+' / 6',1.6)}
+function spSub(dt){
+ for(let p=0;p<2;p++){
+  const F=SPD.F[p];spIn(p);const px=F.x,py=F.y;
+  try{step(dt)}catch(err){console.error(err)}
+  if(SPD.fin[p]==null&&!SPD.res[p]&&F.root&&F.root.alive){const cp=SPD.cps[SPD.prog[p]];if(cp&&segD(px,py,F.x,F.y,cp.x,cp.y)<cp.r+F.rad*.5)spPass(p,F,cp)}
+  SPD.top[p]=Math.max(SPD.top[p],F.spd||0);spOut()}
+ spCollide()}
+function spFrame(dt){
+ if(SPD.paused)return;
+ for(let p=0;p<2;p++){const T=SPD.toast[p];if(T){T.t-=dt;if(T.t<=0)SPD.toast[p]=null}}
+ if(SPD.cd>0){SPD.cd-=dt;if(SPD.cd<=0){SPD.cd=0;SPD.goT=1.4}return}
+ if(SPD.goT>0)SPD.goT-=dt;
+ SPD.t+=dt;SPD.hitCd-=dt;
+ for(let p=0;p<2;p++){const r=SPD.res[p];if(r){r.t-=dt;if(r.t<=0)spRespawn(p)}}
+ spSub(dt/2);spSub(dt/2);
+ for(let p=0;p<2;p++){const F=SPD.F[p];if(!F||SPD.res[p]||SPD.fin[p]!=null)continue;
+  if(!F.root.alive||F.dead){spWreck(p,F.dead?'Ship destroyed':'Cockpit lost');continue}
+  const power=F.parts.some(q=>q.alive&&q.d.eng&&(q.d.eng=='solid'?q.burn>0:(F.fuel>.3||q.d.use===0||q.d.eng=='tidal'||q.d.eng=='scream')));
+  SPD.dry[p]=power?0:SPD.dry[p]+dt;if(SPD.dry[p]>8){spWreck(p,'No thrust left');continue}
+  if(SPD.t>6){const idle=(F.spd||0)<6;if(idle)SPD.stuck[p]+=dt;else SPD.stuck[p]=0;
+   const lim=(F.fuel<=.3||!F.ctl)?4:30;if(SPD.stuck[p]>lim)spWreck(p,F.fuel<=.3?'Out of fuel':'Stranded')}}
+ if(SPD.endT>0){SPD.endT-=dt;if(SPD.endT<=0||(SPD.fin[0]!=null&&SPD.fin[1]!=null))return spResults()}
+ if(SPD.t>900)spResults()}
+function spLoop(t){
+ if(!SPD.run)return;
+ const dt=Math.min(.033,(t-SPD.last)/1000||.016)*TS;SPD.last=t;
+ try{spFrame(dt);if(!SPD.run)return;const lead=(SPD.F[0].spd||0)>=(SPD.F[1].spd||0)?0:1;if(!SPD.paused){spIn(lead);SFX.frame(G,dt);spOut()}spDrawAll()}catch(err){console.error(err)}
+ if(SPD.run)SPD.raf=requestAnimationFrame(spLoop)}
+
+// ----- drawing -----
+function spRank(p){
+ const o=1-p;
+ if(SPD.fin[p]!=null||SPD.fin[o]!=null)return SPD.fin[p]!=null&&(SPD.fin[o]==null||SPD.fin[p]<=SPD.fin[o])?1:2;
+ if(SPD.prog[p]!=SPD.prog[o])return SPD.prog[p]>SPD.prog[o]?1:2;
+ const dn=q=>{const c=SPD.cps[SPD.prog[q]],F=SPD.F[q];return Math.hypot(c.x-F.x,c.y-F.y)};
+ return dn(p)<=dn(o)?1:2}
+function spOver(p,c,w,h){
+ const F=SPD.F[p],o=SPD.F[1-p],col=SPCOL[p],now=performance.now(),pulse=.5+.5*Math.sin(now/220);
+ c.save();
+ const z=(1-.35*Math.min(1,(F.spd||0)/450))*(F.bz||1)*.55;
+ c.translate(w/2,h/2);c.scale(z,z);c.translate(-F.x,-F.y);
+ const vr=Math.hypot(w,h)/2/z+500;
+ SPD.cps.forEach((cp,i)=>{
+  if(Math.hypot(cp.x-F.x,cp.y-F.y)>vr+cp.r)return;
+  const done=i<SPD.prog[p],nx=i==SPD.prog[p];
+  c.lineWidth=nx?7+pulse*3:4;c.strokeStyle=done?'rgba(95,227,161,.45)':nx?col:'rgba(141,152,194,.55)';
+  c.beginPath();c.arc(cp.x,cp.y,cp.r,0,7);c.stroke();
+  if(nx){c.save();c.globalAlpha=.10+.08*pulse;c.fillStyle=col;c.beginPath();c.arc(cp.x,cp.y,cp.r,0,7);c.fill();c.restore();
+   c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([12,14]);c.beginPath();c.arc(cp.x,cp.y,cp.r*.82,0,7);c.stroke();c.setLineDash([])}
+  c.fillStyle=done?'#5fe3a1':nx?'#fff':'#8d98c2';c.font='bold 44px "Courier New"';c.textAlign='center';c.fillText(cp.n,cp.x,cp.y+15)});
+ if(Math.hypot(o.x-F.x,o.y-F.y)<vr+o.rad){
+  coShip(c,o);c.strokeStyle=SPCOL[1-p];c.lineWidth=3;c.setLineDash([8,10]);c.beginPath();c.arc(o.x,o.y,o.rad+10,0,7);c.stroke();c.setLineDash([]);
+  c.fillStyle=SPCOL[1-p];c.font='bold 22px "Courier New"';c.textAlign='center';c.fillText(SPN[1-p],o.x,o.y-o.rad-18)}
+ c.restore();
+ // pointer to the rival when they are off screen
+ {const dx=o.x-F.x,dy=o.y-F.y,dd=Math.hypot(dx,dy);
+  if(dd*z>Math.min(w,h)*.5+o.rad*z){const an=Math.atan2(dy,dx),ca=Math.cos(an),sa=Math.sin(an),t=Math.min((w/2-18)/Math.max(.001,Math.abs(ca)),(h/2-18)/Math.max(.001,Math.abs(sa))),ex=w/2+ca*t,ey=h/2+sa*t;
+   c.save();c.translate(ex,ey);c.rotate(an);c.fillStyle=SPCOL[1-p];c.beginPath();c.moveTo(8,0);c.lineTo(-6,-6);c.lineTo(-6,6);c.fill();c.restore();
+   c.fillStyle=SPCOL[1-p];c.font='bold 9px "Courier New"';c.textAlign=ca>0?'right':'left';c.fillText(SPN[1-p]+' '+Math.round(dd),ex-ca*12,ey-sa*12+3)}}
+ // HUD
+ const rk=spRank(p),hull=clamp(F.parts.reduce((a,q)=>a+(q.alive?q.hp:0),0)/(F.hc0||1),0,1),fuel=F.fm?F.fuel/F.fm:0;
+ c.fillStyle='rgba(8,10,24,.66)';c.fillRect(4,4,112,44);c.fillRect(w-116,4,112,44);
+ c.textAlign='left';c.font='bold 11px "Courier New"';c.fillStyle=col;c.fillText('PLAYER '+(p+1),9,16);
+ c.fillStyle=rk==1?'#ffd166':'#c8d2f5';c.fillText(rk==1?'1ST':'2ND',84,16);
+ c.font='10px "Courier New"';c.fillStyle='#e3e9ff';c.fillText('CP '+SPD.prog[p]+'/6',9,29);c.fillText(spFmt(SPD.fin[p]!=null?SPD.fin[p]:SPD.t),9,42);
+ c.textAlign='right';c.fillStyle='#e3e9ff';c.fillText(Math.round(F.spd||0)+' u/s',w-9,16);
+ const bar=(y,v,cl,lb)=>{c.fillStyle='#0a0e1c';c.fillRect(w-111,y-1,72,7);c.fillStyle=cl;c.fillRect(w-110,y,70*clamp(v,0,1),5);c.fillStyle='#c8d2f5';c.font='8px "Courier New"';c.textAlign='right';c.fillText(lb,w-9,y+6)};
+ bar(22,fuel,'#6fd3ff','FUEL');bar(33,hull,hull>.5?'#5fe3a1':hull>.25?'#ffd166':'#ff5d5d','HULL');
+ c.textAlign='center';
+ const T=SPD.toast[p];if(T){c.globalAlpha=Math.min(1,T.t*2);c.fillStyle='#ffd9a8';c.font='bold 12px "Courier New"';c.fillText(T.s,w/2,h-34);c.globalAlpha=1}
+ if(SPD.cd>0){c.fillStyle='#fff';c.font='bold 44px "Courier New"';c.fillText(SPD.cd>3?'READY':Math.ceil(SPD.cd),w/2,h*.4);c.fillStyle=col;c.font='bold 11px "Courier New"';c.fillText('PLAYER '+(p+1)+' \u00b7 '+SPKT[p],w/2,h*.4+20)}
+ else if(SPD.goT>0){c.globalAlpha=Math.min(1,SPD.goT);c.fillStyle='#5fe3a1';c.font='bold 44px "Courier New"';c.fillText('GO!',w/2,h*.4);c.globalAlpha=1}
+ const rs=SPD.res[p];if(rs){c.fillStyle='rgba(120,0,0,.35)';c.fillRect(0,0,w,h);c.fillStyle='#ff8a8a';c.font='bold 18px "Courier New"';c.fillText('WRECKED',w/2,h*.38);c.font='11px "Courier New"';c.fillText(rs.why+' \u00b7 respawn in '+Math.ceil(rs.t),w/2,h*.38+18)}
+ if(SPD.fin[p]!=null){c.fillStyle='#5fe3a1';c.font='bold 20px "Courier New"';c.fillText('FINISHED',w/2,h*.3);c.font='12px "Courier New"';c.fillText(spFmt(SPD.fin[p]),w/2,h*.3+18)}
+ else if(SPD.fin[1-p]!=null&&SPD.endT>0){c.fillStyle='#ffd166';c.font='bold 12px "Courier New"';c.fillText(SPN[1-p]+' finished! '+Math.ceil(SPD.endT)+'s left',w/2,h*.3)}}
+function spDrawAll(){
+ spIn(1);draw();spOver(1,fx,fc.width,fc.height);f2.setTransform(1,0,0,1,0,0);f2.drawImage(fc,0,0);
+ spIn(0);draw();spOver(0,fx,fc.width,fc.height);spOut()}
+
+// ----- keys: translate each player's allowed keys into normal flight bindings, drop everything else -----
+function spFeed(p,type,code,rep){
+ const sg=G,sw=WLD,sk=keys,si=S.items,sc=SPD.cur;spIn(p);
+ try{const ev=new KeyboardEvent(type,{code,key:code,repeat:!!rep,bubbles:true,cancelable:true});ev._sp=1;window.dispatchEvent(ev)}finally{G=sg;WLD=sw;keys=sk;S.items=si;SPD.cur=sc}}
+addEventListener('keydown',e=>{
+ if(!SPD.on||!SPD.run||e._sp)return;
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ e.stopImmediatePropagation();
+ if(e.code=='Escape'){e.preventDefault();if(!e.repeat)spPause(!SPD.paused);return}
+ if(SPD.paused)return;
+ for(let p=0;p<2;p++){const a=SPK[p][e.code];if(a){e.preventDefault();if((SPD.cd>0||SPD.res[p])&&(a=='blink'||a=='stage'))continue;spFeed(p,'keydown',B[a],e.repeat)}}},true);
+addEventListener('keyup',e=>{
+ if(!SPD.on||!SPD.run||e._sp)return;
+ e.stopImmediatePropagation();
+ for(let p=0;p<2;p++){const a=SPK[p][e.code];if(a){e.preventDefault();spFeed(p,'keyup',B[a],false)}}},true);
+addEventListener('blur',()=>{if(SPD.on)SPD.keys.forEach(k=>{for(const c in k)k[c]=0})});
+
+// ----- screens: setup, design, pause, results -----
+{const st=document.createElement('style');st.textContent=`
+#spgo{width:100%}
+#spset,#sppause{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:60}
+#spset.on,#sppause.on{display:flex}
+#spset>div,#sppause>div{background:var(--pan);border:3px solid #5fd4ff;padding:20px;width:min(520px,92vw)}
+#spset p,#sppause p{margin:8px 0}
+#spbar{display:none;flex:1;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap;min-width:0}
+#spbar button{font-weight:bold}
+body.spd #top>button,body.spd #cr,body.spd #launch,body.spd #owgo,body.spd #owinfo,body.spd #owco,body.spd #coinfo,body.spd #owNew,body.spd #spgo,body.spd #spinfo,body.spd #msel,body.spd #paxinfo,body.spd .pshop{display:none!important}
+#fly.spd #hud,#fly.spd #endb,#fly.spd #msg,#fly.spd #paxbar{display:none!important}
+#fly.spd #hint{left:50%;max-width:96%;font-size:11px;text-align:center}
+.sptab{width:100%;border-collapse:collapse;margin:10px 0}.sptab td,.sptab th{padding:3px 8px;border-bottom:1px solid var(--ln);text-align:right}.sptab td:first-child,.sptab th:first-child{text-align:left}`;document.head.appendChild(st)}
+const spSet=document.createElement('div');spSet.id='spset';
+spSet.innerHTML=`<div><h2 style="margin-top:0;color:#5fd4ff">STELLAR SPEEDSTERS</h2>
+<p>Two players, two ships, one race. Each of you designs a racer on the same square grid, then you fly through an open galaxy to hit <b>6 checkpoints</b> first. Ships collide, so ramming is allowed.</p>
+<p><b style="color:#ff9f43">Player 1</b> may only use <b>W A S D Q E X</b>.<br><b style="color:#5fd4ff">Player 2</b> may only use <b>I J K L U O ,</b>.<br><span class="dim">Parts that need any other key (wheels, pistons, parachutes, brakes, lasers...) will not work, so design around your keys.</span></p>
+<div class="srow"><label for="spN">Grid size</label><select id="spN"><option value="5">5 x 5</option><option value="7" selected>7 x 7</option><option value="9">9 x 9</option><option value="11">11 x 11</option><option value="13">13 x 13</option></select></div>
+<div class="srow"><label for="spAll">Unlock every part for this race</label><input type="checkbox" id="spAll" checked></div>
+<button class="go" id="spStart">Start designing</button> <button id="spCancel" style="width:100%;margin-top:8px">Cancel</button></div>`;
+document.body.appendChild(spSet);
+const spPz=document.createElement('div');spPz.id='sppause';
+spPz.innerHTML=`<div><h2 style="margin-top:0;color:#5fd4ff">Paused</h2><p class="dim">Esc to resume.</p><button class="go" id="spResume">Resume</button> <button id="spQuit" style="width:100%;margin-top:8px">Quit race</button></div>`;
+document.body.appendChild(spPz);
+const spBar=document.createElement('div');spBar.id='spbar';$('#top').appendChild(spBar);
+function spPause(on){SPD.paused=on?1:0;spPz.classList.toggle('on',!!on);if(!on)SPD.last=performance.now()}
+$('#spResume').onclick=()=>spPause(false);
+$('#spQuit').onclick=()=>{spPause(false);spExit()};
+$('#spgo').onclick=()=>spSet.classList.add('on');
+$('#spCancel').onclick=()=>spSet.classList.remove('on');
+$('#spStart').onclick=()=>{spSet.classList.remove('on');spBegin(+$('#spN').value,$('#spAll').checked)};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&spSet.classList.contains('on')){e.stopPropagation();spSet.classList.remove('on')}},true);
+
+function spStarter(N){const m=Math.floor((N-1)/2);return[{id:'cockpit',x:m,y:0},{id:'hull',x:m,y:1},{id:'tank_s',x:m,y:2},{id:S.own.includes('liquid')?'liquid':'solid',x:m,y:3}].filter(i=>i.y<N)}
+function spBegin(N,all){
+ if(SPD.on)return;
+ SPD.real={S,GW,GH};S=JSON.parse(JSON.stringify(S));SPD.on=1;SPD.run=0;SPD.N=N;SPD.all=all;
+ S.ow={seed:Math.random()*1e9|0,disc:spAll(),land:spAll(),mon:spAll()};
+ if(all)S.own=Array.from(new Set(S.own.concat(LIST.filter(c=>!c.bonus).map(c=>c.id))));
+ GW=GH=N;SPD.items=[spStarter(N),spStarter(N)];
+ document.body.classList.add('spd');spDesign(0)}
+function spDesign(w){
+ SPD.who=w;SPD.phase='design';SPD.run=0;GW=GH=SPD.N;S.items=SPD.items[w];SM.sel=[];SM.on=false;SM.mode=null;
+ toBuild();try{drawB()}catch(e){}spBarUp()}
+function spBarUp(){
+ const w=SPD.who,c=SPCOL[w];
+ spBar.style.display='flex';
+ spBar.innerHTML=`<b style="color:${c}">PLAYER ${w+1}</b><span>design your racer \u00b7 keys: <b style="color:${c}">${SPKT[w]}</b> <span class="dim">(${SPKD[w]})</span></span><span style="flex:1"></span>`
+  +(w?`<button id="spBack">\u2039 Player 1</button><button id="spGo" class="go" style="width:auto;font-size:13px;padding:6px 14px">START RACE</button>`:`<button id="spGo" class="go" style="width:auto;font-size:13px;padding:6px 14px">PLAYER 1 READY \u203a</button>`)
+  +`<button id="spX">Quit</button>`;
+ $('#spX').onclick=()=>askBox('Quit Stellar Speedsters?','Your normal ship and progress are untouched.','Quit',spExit);
+ if(w)$('#spBack').onclick=()=>{SPD.items[1]=S.items.slice();spDesign(0)};
+ $('#spGo').onclick=spReady}
+const SPU=[['slow','Chrono Dilator (V)'],['grap','Grapple (G/R)'],['brake','Brake (B)'],['boom','Boomerang (J)'],['dpod','Docking Pod (K)'],['pis','Piston or joint (Z C F Y)'],['wheel','Wheel or tread (arrow keys)'],['laser','Mining laser (L)'],['chute','Parachute (Space)'],['spoon','Gravity spoon (Space)'],['auto','Autopilot (T)']];
+function spUnusable(items,p){const out={};for(const it of items){const d=COMP[it.id];if(!d)continue;let bad=SPU.some(([k])=>d[k]);if(bad)out[d.n]=(out[d.n]||0)+1}return Object.entries(out).map(([n,c])=>n+(c>1?' x'+c:'')).join(', ')}
+function spReady(){
+ const w=SPD.who,items=S.items.slice();
+ if(!items.some(i=>COMP[i.id]&&COMP[i.id].ctl)){alert('Your ship needs a cockpit to be flown.');return}
+ SPD.items[w]=items;
+ const go=()=>{if(w==0)spDesign(1);else spStartRace()},bad=spUnusable(items,w);
+ if(bad)askBox('Dead weight on Player '+(w+1)+'\u2019s ship','These parts need keys you do not have, so they will not work: '+bad+'.','Continue anyway',go);else go()}
+function spStartRace(){
+ SPD.phase='race';SPD.seed=Math.random()*1e9|0;S.ow={seed:SPD.seed,disc:spAll(),land:spAll(),mon:spAll()};
+ SPD.cps=spCourse(SPD.seed);
+ SPD.prog=[0,0];SPD.split=[[],[]];SPD.fin=[null,null];SPD.res=[null,null];SPD.wr=[0,0];SPD.toast=[null,null];SPD.t=0;SPD.stuck=[0,0];SPD.dry=[0,0];SPD.top=[0,0];
+ SPD.paused=0;SPD.endT=0;SPD.win=-1;SPD.hitCd=0;SPD.goT=0;SPD.keys=[{},{}];SPD.cd=4;
+ spMake(0);spMake(1);spStartPos();spOut();
+ SPD.run=1;spBar.style.display='none';
+ $('#fly').classList.add('co','spd');resize();
+ $('#hint').textContent='P1: '+SPKD[0]+'     P2: '+SPKD[1]+'     Esc: pause';
+ SPD.last=performance.now();SPD.raf=requestAnimationFrame(spLoop)}
+function spResults(){
+ if(!SPD.run)return;SPD.run=0;cancelAnimationFrame(SPD.raf);spPause(false);
+ let w=SPD.win;if(w<0){w=spRank(0)==1?0:1}
+ else if(SPD.fin[0]!=null&&SPD.fin[1]!=null)w=SPD.fin[0]<=SPD.fin[1]?0:1;
+ const f=p=>SPD.fin[p]!=null?spFmt(SPD.fin[p]):'DNF',sp=(p,i)=>SPD.split[p][i]!=null?spFmt(SPD.split[p][i]):'-';
+ let rows='';for(let i=0;i<6;i++)rows+=`<tr><td>Checkpoint ${i+1}</td><td>${sp(0,i)}</td><td>${sp(1,i)}</td></tr>`;
+ $('#res').innerHTML=`<div class="card"><h2 style="margin-top:0;color:${SPCOL[w]}">PLAYER ${w+1} WINS${SPD.fin[w]!=null?'':' (ahead on the course)'}</h2>
+<table class="sptab"><tr><th></th><th style="color:${SPCOL[0]}">PLAYER 1</th><th style="color:${SPCOL[1]}">PLAYER 2</th></tr>
+<tr><td><b>Finish time</b></td><td><b>${f(0)}</b></td><td><b>${f(1)}</b></td></tr>${rows}
+<tr><td>Checkpoints reached</td><td>${SPD.prog[0]}/6</td><td>${SPD.prog[1]}/6</td></tr>
+<tr><td>Wrecks</td><td>${SPD.wr[0]}</td><td>${SPD.wr[1]}</td></tr>
+<tr><td>Top speed</td><td>${Math.round(SPD.top[0])}</td><td>${Math.round(SPD.top[1])}</td></tr></table>
+<button class="go" id="spRe">Rematch (new course, same ships)</button>
+<button id="spRd" style="width:100%;margin-top:8px">Redesign ships</button>
+<button id="spEx" style="width:100%;margin-top:8px">Exit to builder</button></div>`;
+ show('res');
+ $('#spRe').onclick=()=>{try{spStartRace()}catch(e){console.error(e)}};
+ $('#spRd').onclick=()=>spDesign(0);
+ $('#spEx').onclick=spExit}
+function spExit(){
+ SPD.run=0;cancelAnimationFrame(SPD.raf);spPause(false);
+ if(!SPD.on)return;
+ SPD.on=0;SPD.F=[null,null];SPD.W=[null,null];keys={};G=null;WLD=null;
+ S=SPD.real.S;GW=SPD.real.GW;GH=SPD.real.GH;SPD.real=null;
+ document.body.classList.remove('spd');spBar.style.display='none';
+ SM.sel=[];SM.on=false;SM.mode=null;toBuild();try{drawB()}catch(e){}}
 
 // ---------- INIT ----------
 skGate();
