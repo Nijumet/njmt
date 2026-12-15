@@ -72,7 +72,7 @@ html.zen body{-webkit-text-stroke-width:.3px}
 </style></head><body>
 <div id="top"><h1>SHIP CRAFT</h1><button id="bBuild">Builder</button><button id="bShop">Shop</button><button id="bGal">Gallery</button><button id="bCodes">Codes</button><button id="bRel">Relics</button><button id="bProg">Program</button><button id="bSet">Settings</button><button id="bHelp">How to play</button><span id="cr"></span></div>
 <div id="build" class="scr on">
-<aside id="parts"><div id="pfind"><input id="psearch" type="text" placeholder="Search parts ( / )" autocomplete="off" spellcheck="false" aria-label="Search parts"><button id="pclear" title="Clear search (Esc)" aria-label="Clear search">✕</button></div><div id="tabs"></div><div id="pbar"><select id="psort" aria-label="Sort parts"><option value="">Sort: default</option><option value="name">Sort: name</option><option value="price">Sort: price</option><option value="mass">Sort: lightest</option><option value="hp">Sort: toughest</option><option value="thrust">Sort: thrust</option></select><button id="pview"></button></div><div id="pcount" class="dim"></div><div id="plist"></div><div id="ptools"><button id="erase" title="Erase tool (or right-click a part)">Erase</button><button id="selbtn" title="Select tool: drag a box">Select box</button></div><div id="selpad" style="display:none;margin-top:6px"><span class="dim" id="selnote">Drag a box over your build.</span><div style="display:flex;gap:5px;margin-top:5px"><button id="selDup" style="flex:1" title="Ctrl+D">Duplicate</button><button id="selDel" style="flex:1" title="Delete">Delete</button><button id="selClr" style="flex:1" title="Esc">Deselect</button></div></div><div id="mvpad"><span class="dim" id="mvnote">Move whole ship</span><button data-mv="0,-1" style="grid-area:u" title="Move up">▲</button><button data-mv="-1,0" style="grid-area:l" title="Move left">◀</button><button data-mv="1,0" style="grid-area:r" title="Move right">▶</button><button data-mv="0,1" style="grid-area:d" title="Move down">▼</button></div><div id="pinfo"></div></aside>
+<aside id="parts"><div id="pfind"><input id="psearch" type="text" placeholder="Search parts ( / )" autocomplete="off" spellcheck="false" aria-label="Search parts"><button id="pclear" title="Clear search (Esc)" aria-label="Clear search">✕</button></div><div id="tabs"></div><div id="pbar"><select id="psort" aria-label="Sort parts"><option value="">Sort: default</option><option value="name">Sort: name</option><option value="price">Sort: price</option><option value="mass">Sort: lightest</option><option value="hp">Sort: toughest</option><option value="thrust">Sort: thrust</option></select><button id="pview"></button></div><div id="pcount" class="dim"></div><div id="plist"></div><div id="ptools"><button id="erase" title="Erase tool (or right-click a part)">Erase</button><button id="selbtn" title="Select tool: drag a box">Select box</button><button id="undob" title="Undo (Ctrl+Z)" disabled>Undo</button><button id="redob" title="Redo (Ctrl+Y)" disabled>Redo</button></div><div id="selpad" style="display:none;margin-top:6px"><span class="dim" id="selnote">Drag a box over your build.</span><div style="display:flex;gap:5px;margin-top:5px"><button id="selDup" style="flex:1" title="Ctrl+D">Duplicate</button><button id="selDel" style="flex:1" title="Delete">Delete</button><button id="selClr" style="flex:1" title="Esc">Deselect</button></div></div><div id="mvpad"><span class="dim" id="mvnote">Move whole ship</span><button data-mv="0,-1" style="grid-area:u" title="Move up">▲</button><button data-mv="-1,0" style="grid-area:l" title="Move left">◀</button><button data-mv="1,0" style="grid-area:r" title="Move right">▶</button><button data-mv="0,1" style="grid-area:d" title="Move down">▼</button></div><div id="pinfo"></div></aside>
 <main><canvas id="bc"></canvas></main>
 <aside id="stats"><div id="st"></div><div id="warns"></div><label id="p2row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;padding:6px 8px;border:2px solid var(--ln);cursor:pointer;font-weight:bold"><span>2 player modes</span><input type="checkbox" id="p2tog" role="switch"></label><select id="msel"></select><div id="paxinfo"></div><button class="go" id="launch">LAUNCH</button><button id="owgo" style="width:100%;border-color:var(--mint);color:var(--mint);font-weight:bold;padding:8px">OPEN WORLD</button><div id="owinfo" class="dim" style="font-size:11px;margin:4px 0"></div><button id="owco" style="width:100%;border-color:var(--org);color:var(--org);font-weight:bold;padding:8px" title="Split screen: player 1 flies, player 2 runs the weapons">CO-OP FIGHTERS</button><div id="coinfo" class="dim" style="font-size:11px;margin:4px 0"></div><button id="spgo" style="width:100%;border-color:#5fd4ff;color:#5fd4ff;font-weight:bold;padding:8px" title="Two players race custom ships on limited keys">STELLAR SPEEDSTERS</button><div id="spinfo" class="dim" style="font-size:11px;margin:4px 0">2 player race: 6 checkpoints, limited keys.</div><button id="owNew" style="width:100%;font-size:11px">New galaxy</button><div style="display:flex;gap:6px"><button id="exp" style="flex:1">Export ship</button><button id="imp" style="flex:1">Import ship</button></div><button id="clear" style="width:100%">Clear pad</button></aside>
 </div>
@@ -147,6 +147,8 @@ A('beye','Bio Eye','Bio',3,1500,1,1,.8,25,'#3ad07a','E','Weighs 0.8. Lets rules 
 A('bear','Inner Ear','Bio',3,1200,1,1,.6,25,'#ffb347','R','Weighs 0.6. Lets rules feel altitude, speed, vertical and sideways speed, tilt and spin. Without one, those conditions are always false. Needs a Bio Core to be useful.',{bear:1,fish:80});
 A('bvtol','VTOL Jet','Bio',4,5250,1,1,2.2,50,'#7dff9f','V','Weighs 2.2. 2400 thrust for just 2.2 fuel a second, and the nozzle swivels a full 360 degrees under program control, so it can push you in any direction. It fires with the thrust key like any engine, or a program can drive it with the VTOL actions: point, throttle, splay and hover.',{eng:'liquid',f:2400,use:2.2,vtol:1,fish:350});
 A('bvtol2','Heavy VTOL','Bio',5,21000,1,2,8,90,'#4fd6a8','H','Weighs 8. 9500 thrust for 8 fuel a second on a nozzle that swivels a full 360 degrees under program control. Same VTOL actions as the VTOL Jet, with a lot more shove.',{eng:'liquid',f:9500,use:8,vtol:1,fish:1400});
+A('bnose','Bio Nose','Bio',3,1400,1,1,.7,25,'#ff9fb0','N','Weighs 0.7. Smells out the nearest asteroid, the nearest pickup or ore, and your mouse pointer: distance and bearing for each. Range is 1500 m plus 700 m per nose (up to 4000). The mouse pointer is sensed anywhere on screen. Needs a Bio Core to be useful.',{bnose:1,fish:130});
+A('bmaw','Bio Maw','Bio',4,3200,2,1,3.5,90,'#d94f6b','M','Weighs 3.5. A hungry mouth that eats asteroids and enemy bullets that come close to it. Rocks take a few bites, each rock gives a little fuel and sometimes a fish, and enemy shots simply vanish. It does not need a Bio Core. Put it at the front. Eaten rocks drop no ore, so a rule can keep its mouth shut when you want to mine.',{bmaw:1,fish:420});
 A('micro','Micro Engine','Propulsion',1,80,1,1,.8,20,'#c8c8c8','m','Burns an itty bitty 0.35 fuel for 150 thrust. Weighs an even itty bittier 0.8, but it is quite fragile. With little power still comes some responsibility.',{eng:'liquid',f:150,use:.35});
 A('fusion','Fusion Drive','Propulsion',4,2600,1,2,10,60,'#c77dff','X','Burns 3.5 fuel for 1900 thrust. Weighs 10 across a 1x2 body, with the same throttle and boost controls as a liquid engine. A miniature star that is heavy and thirsty, but nothing else this size comes close.',{eng:'liquid',f:1900,use:3.5});
 A('hall','Hall Thruster','Propulsion',4,1600,1,1,4,35,'#6fd3ff','H','Burns 0.12 fuel for 280 thrust. Weighs 4. A powerful ion engine that needs power, so pair it with a Micro Reactor or several solar panels, or it will just sit there looking expensive.',{eng:'ion',f:280,use:.12});
@@ -756,6 +758,14 @@ L(.08,.5,.2,.42,'#d36a7a',s/36);L(.92,.5,.8,.58,'#d36a7a',s/36);L(.14,.6,.26,.56
 O(.5,.5,.22,'#2fbf6a');O(.5,.5,.12,'#071a0f');O(.43,.43,.045,'#ffffff');
 c.strokeStyle='#b8456f';c.lineWidth=s/14;c.beginPath();c.ellipse(x+.5*w,y+.5*h,.44*w,.3*h,0,Math.PI,2*Math.PI);c.stroke();
 break}
+case'bnose':{R(0,0,1,1,'#0d1a12');L(.12,.55,.0,.45,'#e8c9d0',s/30);L(.12,.62,.0,.66,'#e8c9d0',s/30);L(.88,.55,1,.45,'#e8c9d0',s/30);L(.88,.62,1,.66,'#e8c9d0',s/30);
+c.fillStyle='#f0a0b5';c.beginPath();c.ellipse(x+.5*w,y+.56*h,.34*w,.3*h,0,0,7);c.fill();c.fillStyle='#ffc6d2';c.beginPath();c.ellipse(x+.5*w,y+.44*h,.2*w,.1*h,0,0,7);c.fill();
+O(.38,.62,.075,'#6a2038');O(.62,.62,.075,'#6a2038');O(.5,.3,.05,'#f7d6dc');
+break}
+case'bmaw':{R(0,0,1,1,'#0d1a12');R(.03,.1,.94,.8,'#7a1f3a');R(.08,.26,.84,.48,'#2a0714');
+c.fillStyle='#f4f1ee';for(let t=0;t<5;t++){const tx=.12+t*.17;c.beginPath();c.moveTo(x+tx*w,y+.26*h);c.lineTo(x+(tx+.1)*w,y+.26*h);c.lineTo(x+(tx+.05)*w,y+.5*h);c.fill();c.beginPath();c.moveTo(x+(tx+.05)*w,y+.74*h);c.lineTo(x+(tx+.15)*w,y+.74*h);c.lineTo(x+(tx+.1)*w,y+.5*h);c.fill()}
+O(.5,.64,.07,'#ff8fb8');
+break}
 case'bear':{R(0,0,1,1,'#0d1a12');c.strokeStyle='#ffb347';c.lineWidth=s/10;c.lineCap='round';c.beginPath();
 for(let t=0;t<=1;t+=.02){const a=t*Math.PI*3.4,r=.06+.3*t,px=x+(.5+Math.cos(a)*r)*w,py=y+(.5+Math.sin(a)*r)*h;t?c.lineTo(px,py):c.moveTo(px,py)}c.stroke();c.lineCap='butt';
 c.strokeStyle='#7dff9f';c.lineWidth=s/24;c.beginPath();c.arc(x+.84*w,y+.16*h,.08*w,.3,1.5);c.stroke();c.beginPath();c.arc(x+.84*w,y+.16*h,.15*w,.3,1.5);c.stroke();
@@ -1045,11 +1055,11 @@ function condHtml(c,pf,cnt){const d=PCOND.find(q=>q[0]==c.s)||PCOND[0];
  if(d[2]==3)h+='<select data-f="'+pf+'.n">'+[1,2,3,4,5,6,7,8].map(n=>'<option value="'+n+'"'+(c.n==n?' selected':'')+'>S'+n+'</option>').join('')+'</select>';
  else if(d[2]==2)h+='<input type="number" data-f="'+pf+'.v" value="'+c.v+'" min="0.2" step="0.1"> s';
  else if(d[2]==1)h+='<select data-f="'+pf+'.o"><option value=">"'+(c.o=='>'?' selected':'')+'>more than</option><option value="<"'+(c.o=='<'?' selected':'')+'>less than</option></select><input type="number" data-f="'+pf+'.v" value="'+c.v+'">';
- if(d[3]=='ear'&&!cnt.ear)h+=' <span class="pwarn">needs an Inner Ear</span>';if(d[3]=='eye'&&!cnt.eye)h+=' <span class="pwarn">needs a Bio Eye</span>';
+ if(d[3]=='ear'&&!cnt.ear)h+=' <span class="pwarn">needs an Inner Ear</span>';if(d[3]=='eye'&&!cnt.eye)h+=' <span class="pwarn">needs a Bio Eye</span>';if(d[3]=='nose'&&!cnt.nose)h+=' <span class="pwarn">needs a Bio Nose</span>';
  return h}
 function progScreen(){show('prog');const cnt=progCounts(S.items),rules=prog().rules,slots=Math.min(32,8*cnt.core);
- let h='<div class="card"><h2 style="margin-top:0">Bio Program</h2><p class="dim">Rules run top to bottom, many times a second, while you fly. Each rule says IF these conditions are true THEN do this. Add a Bio Core to run rules (8 each, up to 4 cores). Rules that sense altitude, speed or tilt need an Inner Ear; rules that see enemies need a Bio Eye; VTOL actions need a VTOL Jet. Signals S1 to S8 are switches you can set in one rule and test in another.</p>';
- h+='<div class="shopi"><div><b>This ship:</b> '+cnt.core+' Bio Core'+(cnt.core==1?'':'s')+' ('+slots+' rule slots) · '+cnt.ear+' Inner Ear · '+cnt.eye+' Bio Eye · '+cnt.vtol+' VTOL'+(cnt.vtol==1?'':'s')+'</div></div>';
+ let h='<div class="card"><h2 style="margin-top:0">Bio Program</h2><p class="dim">Rules run top to bottom, many times a second, while you fly. Each rule says IF these conditions are true THEN do this. Add a Bio Core to run rules (8 each, up to 4 cores). Rules that sense altitude, speed or tilt need an Inner Ear; rules that see enemies need a Bio Eye; rules that sense rocks, loot or the mouse need a Bio Nose; VTOL actions need a VTOL Jet. Signals S1 to S8 are switches you can set in one rule and test in another.</p>';
+ h+='<div class="shopi"><div><b>This ship:</b> '+cnt.core+' Bio Core'+(cnt.core==1?'':'s')+' ('+slots+' rule slots) · '+cnt.ear+' Inner Ear · '+cnt.eye+' Bio Eye · '+cnt.nose+' Bio Nose · '+cnt.maw+' Bio Maw · '+cnt.vtol+' VTOL'+(cnt.vtol==1?'':'s')+'</div></div>';
  h+='<p><button data-pjump="1">Browse '+Object.keys(PTPL).length+' premade programs ↓</button></p>';
  rules.forEach((r,i)=>{const a=PACT.find(q=>q[0]==r.k)||PACT[0],off=i>=slots;
   h+='<div class="prule" data-i="'+i+'"'+(off?' style="opacity:.5"':'')+'><span class="dim">#'+(i+1)+(off?' (no slot)':'')+'</span> IF '+condHtml(r.a,'a',cnt)+' <select data-f="g"><option value="">(that is all)</option><option value="and"'+(r.g=='and'?' selected':'')+'>AND</option><option value="or"'+(r.g=='or'?' selected':'')+'>OR</option><option value="xor"'+(r.g=='xor'?' selected':'')+'>XOR (one but not both)</option></select> '+(r.g?condHtml(r.b,'b',cnt):'')+'<br>THEN <select data-f="k">'+PACT.map(q=>'<option value="'+q[0]+'"'+(q[0]==r.k?' selected':'')+'>'+q[1]+'</option>').join('')+'</select>';
@@ -1147,9 +1157,9 @@ function helpHTML(){const K=kl,sec=(id,title,body)=>'<details data-h="'+id+'"'+(
  +sec('d','Docking Pod mini ship',"<ul><li>With a Docking Pod, "+K('pod')+" launches a mini ship. Your main ship holds still while you fly it.</li><li>Fly it with the thrust, reverse and rotate keys. It can grab loot.</li><li>Press "+K('pod')+" again to recall it, or fly it gently into the bay. It recalls itself if it goes too far.</li><li>If destroyed, the pod rebuilds it. Choose its paint in the builder.</li></ul>")
  +sec('x','Cosmic bosses',"<ul><li>Two bosses, the Cosmic Honker and Cosmitato, appear in late missions and in rare Rifts far from home in the Open World.</li><li>Each has three phases and gets angrier as its health drops.</li><li>Dashed lines and circles warn you where a charge, beam or bomb is about to hit.</li><li>No weapons? Fly into the star charges that appear during the fight.</li><li>After a charge, a boss is briefly dizzy. Use the opening.</li><li>In the Open World, fleeing far enough sends it back to sleep at full health. Beating it drops a relic, gems and crates.</li></ul>")
  +(skUnlocked()?sec('r','Skiff',"<ul><li>The Skiff is a tiny craft with infinite fuel and limited cargo space.</li><li>Skiff Run, from the builder, lets you fly it alone: mine, grab loot and sell it at stations or the port. "+K('end')+" ends the run.</li><li>The Skiff menu sells engine, handling, hold and pickup upgrades. They also apply to the port skiff.</li></ul>"):'')
- +sec('o','Open World',"<ul><li>Fly an endless galaxy of planets, stations and asteroids.</li><li>Discover places, mine ore and sell cargo at stations.</li><li>Rare hostile groups roam far from home (red radar dots).</li><li>Planets hide wrecks, ruins, crystal fields, geysers (free lift), glow gardens (hull repair), camps, craters and radio beacons (decode one to get a far target). Space holds derelicts, ion storms (shield drain, gems inside), fuel and mending nebulae, void whales, wormholes (one way), pirate hoards, ancient rings, ore-rich rocks and loose supply crates.</li><li>Bio parts (their own category) cost fish and let you program your ship. Buy them in the Fish Shop, then open Program in the top bar to write rules: IF altitude is below 100 AND falling fast THEN fire the VTOL jets. VTOL Jets swivel their nozzles 360 degrees under program control, so they can push you in any direction.</li><li>About 1 in 20 wormholes is a Fishy Wormhole: teal, with little fish swimming around it. It leads to the fish dimension, where there are no enemies and every collectible is a fish. Fish are a second currency for part upgrades and skins in the shop's Fish Shop tab. Fly into an orange wormhole to get home. Every enemy you defeat is also sent to the fish dimension, and comes back to fight you there: one at a time, one boss at a time, and gone for good once beaten there.</li><li>Relics (from ancient ruins, rings and other finds) turn into one of 25 collectible relics when sold at a station or landed with. See the Relics tab to view and show off your collection.</li><li>Look for glowing purple monuments on planets (and very rarely moons). Each holds a redemption code for the Codes tab.</li><li>"+K('nav')+" cycles nav targets, "+K('home')+" targets home.</li><li>There is a special port on the home planet. Land on it to take control of a small skiff, and press "+K('skret')+" to return to your ship.</li><li>New galaxy, in the builder, makes a fresh map and forgets your discoveries.</li></ul>")
+ +sec('o','Open World',"<ul><li>Fly an endless galaxy of planets, stations and asteroids.</li><li>Discover places, mine ore and sell cargo at stations.</li><li>Rare hostile groups roam far from home (red radar dots).</li><li>Planets hide wrecks, ruins, crystal fields, geysers (free lift), glow gardens (hull repair), camps, craters and radio beacons (decode one to get a far target). Space holds derelicts, ion storms (shield drain, gems inside), fuel and mending nebulae, void whales, wormholes (one way), pirate hoards, ancient rings, ore-rich rocks and loose supply crates.</li><li>Bio parts (their own category) cost fish and let you program your ship. The Bio Nose senses rocks, loot and your mouse pointer, and the Bio Maw eats asteroids and enemy bullets. Buy them in the Fish Shop, then open Program in the top bar to write rules: IF altitude is below 100 AND falling fast THEN fire the VTOL jets. VTOL Jets swivel their nozzles 360 degrees under program control, so they can push you in any direction.</li><li>About 1 in 20 wormholes is a Fishy Wormhole: teal, with little fish swimming around it. It leads to the fish dimension, where there are no enemies and every collectible is a fish. Fish are a second currency for part upgrades and skins in the shop's Fish Shop tab. Fly into an orange wormhole to get home. Every enemy you defeat is also sent to the fish dimension, and comes back to fight you there: one at a time, one boss at a time, and gone for good once beaten there.</li><li>Relics (from ancient ruins, rings and other finds) turn into one of 25 collectible relics when sold at a station or landed with. See the Relics tab to view and show off your collection.</li><li>Look for glowing purple monuments on planets (and very rarely moons). Each holds a redemption code for the Codes tab.</li><li>"+K('nav')+" cycles nav targets, "+K('home')+" targets home.</li><li>There is a special port on the home planet. Land on it to take control of a small skiff, and press "+K('skret')+" to return to your ship.</li><li>New galaxy, in the builder, makes a fresh map and forgets your discoveries.</li></ul>")
  +sec('m','Missions, Shop and Gallery',"<ul><li>Finish missions (some have enemies that shoot back) to earn credits and buy sillier parts.</li><li>Your design is rebuilt for free after every flight.</li><li>Pick a mission from the list in the builder. Goals include altitude, speed, collecting, mining, survival, heat, landing, combat and more. Some limit your part count.</li><li>The Shop also sells skins: new looks for parts you own, each with a very slight stat boost.</li><li>Relics can be shown off from the Relics tab, as a picture you can save or text you can copy.</li><li>The Gallery lists ready-made builds. Grayed-out ones tell you which grid size or parts to unlock. Its Bio Lab tab explains every Bio part, with ready-made Bio ships and programs. Program also has premade programs you can load or add to.</li></ul>")
- +sec('sp','Stellar Speedsters',"<ul><li>Press STELLAR SPEEDSTERS in the builder for a 2 player race.</li><li>Each player designs a ship on the same square grid. Player 1 may only use W A S D Q E X, player 2 only I J K L U O and comma.</li><li>Parts that need other keys (wheels, pistons, parachutes, brakes) will not work, so design around your keys.</li><li>Race split screen through an open galaxy to hit 6 checkpoints first. Ships collide. If you wreck, you respawn at your last checkpoint.</li><li>Your normal save is never changed by this mode.</li><li>If either player has a Dev Hull, both players lose all graphics and see the raw hit boxes and numbers.</li></ul>")
+ +sec('sp','Stellar Speedsters',"<ul><li>Press STELLAR SPEEDSTERS in the builder for a 2 player race, or press Play CPU to design your own racer and race the computer (Easy, Normal or Hard).</li><li>Each player designs a ship on the same square grid. Player 1 may only use W A S D Q E X, player 2 only I J K L U O and comma.</li><li>Parts that need other keys (wheels, pistons, parachutes, brakes) will not work, so design around your keys.</li><li>Race split screen through an open galaxy to hit 6 checkpoints first. Ships collide. If you wreck, you respawn at your last checkpoint.</li><li>Your normal save is never changed by this mode.</li><li>If either player has a Dev Hull, both players lose all graphics and see the raw hit boxes and numbers.</li></ul>")
  +sec('cc','Co-op Fighters',"<ul><li>Turn on 2 player modes in the builder, then press CO-OP FIGHTERS. Same ship, same open world, but with more planets, enemy camps and endless waves.</li><li>Player 1 (left screen) flies with the normal keys. Player 2 (right screen) runs the weapons from a Star Fox style 3D view that looks where the ship points.</li><li>Player 2: move the mouse to aim, hold left click for guns, right click for missiles, middle click (or the comma key) for a Nova bomb once its meter is full. Arrow keys plus . and / work too, and a gamepad works (stick, trigger, bumper).</li><li>Auto-turrets switch off in co-op. Autocannons, lasers, arc coils and missile pods fire when Player 2 does. Every ship also has a free twin blaster and rocket tube.</li><li>Player 2 can only shoot what is in front of the ship, so Player 1 has to turn to face the enemies. The orange wedge on the left screen shows what Player 2 can see.</li><li>Destroyed enemies sometimes drop orbs: green patches the hull, blue refuels, gold gives the gunner Overdrive. Fly into them.</li><li>If your ship has wheels, the arrow keys drive them. Rebind the wheel keys in Settings if Player 2 wants the arrow keys.</li></ul>")
 +sec('s','Sound and settings',"<ul><li>Every part makes its own sound while it is working: engines, lasers, turrets, brakes and more.</li><li>Use the sliders above for volume, and the key binds above to change any control.</li></ul>")}
 function settings(sec){show('set');const s=S.set,y=$('#set').scrollTop;
@@ -1191,7 +1201,11 @@ const GAL=[{"n": "Gunship", "t": "Weapons", "d": "Two autocannons and a missile 
 {"n": "Leviathan", "t": "Bio", "d": "The flagship. Four Heavy VTOLs lift a diamond-plated hull bristling with four autocannons and four missile pods, behind an Aegis core, two Quantum Shield cores, two Phoenix embers and a Fountain. Three Bio Eyes see 5000 m. The program circles its target at 500 m and, if the hull falls under 45%, latches a signal and climbs away at full throttle.", "s": "cannon:3,0 cannon:4,0 msl:5,0 cockpit2:6,0 msl:7,0 cannon:8,0 cannon:9,0 diamond:2,1 diamond:3,1 beye:4,1 bcore:5,1 gyro2:6,1 bcore:7,1 beye:8,1 diamond:9,1 diamond:10,1 obsidian:1,2 rein2:2,2 ptd:3,2 qshield:4,2 reactor:5,2 aegis:6,2 reactor:7,2 qshield:8,2 ptd:9,2 rein2:10,2 obsidian:11,2 bvtol:0,3 rein2:1,3 msl:2,3 phoenix:3,3 bear:4,3 bcore:5,3 beye:6,3 fount:7,3 phoenix:8,3 msl:9,3 rein2:10,3 bvtol:11,3 bvtol2:1,4 bvtol2:3,4 tank_l:4,4 tank_x:5,4 tank_l:7,4 bvtol2:8,4 bvtol2:10,4 legs:4,6 legs:5,6 legs:6,6 legs:7,6", "p": [{"a": {"s": "ed", "o": "<", "v": 4500}, "k": "vang", "v": 90}, {"a": {"s": "ed", "o": ">", "v": 500}, "k": "ve"}, {"a": {"s": "ed", "o": "<", "v": 300}, "k": "vf"}, {"a": {"s": "ed", "o": "<", "v": 4500}, "k": "vthr", "v": 90}, {"a": {"s": "eb", "o": ">", "v": 6}, "k": "right"}, {"a": {"s": "eb", "o": "<", "v": -6}, "k": "left"}, {"a": {"s": "alt", "o": "<", "v": 200}, "k": "vup"}, {"a": {"s": "alt", "o": "<", "v": 200}, "k": "vthr", "v": 100}, {"a": {"s": "integ", "o": "<", "v": 45}, "k": "sset", "n": 1}, {"a": {"s": "sig", "n": 1}, "k": "vup"}, {"a": {"s": "sig", "n": 1}, "k": "vthr", "v": 100}]},
 {"n": "Titan Hauler", "t": "Bio", "d": "Four Heavy VTOLs and four large cargo bays: the biggest thing here that moves only to carry. A huge fuel tank feeds the jets, and the Staircase program lifts it smoothly from 100 m up to 1000 m.", "s": "cockpit2:5,0 bcore:4,1 gyro2:5,1 bear:6,1 cargo2:0,2 cargo2:2,2 tank_x:4,2 cargo2:6,2 cargo2:8,2 bvtol2:1,4 bvtol2:3,4 tank_l:4,4 tank_l:5,4 bvtol2:6,4 bvtol2:8,4 legs:4,6 legs:5,6", "pk": "stair"},
 {"n": "Battering Ram", "t": "Bio", "d": "Forget the guns: the weapon is the nose. An anvil wrapped in diamond and obsidian is pushed by four VTOL jets, and its program points the jets straight at the nearest enemy at full throttle. Subtle it is not.", "s": "diamond:1,0 anvil:2,0 diamond:3,0 obsidian:1,1 cockpit2:2,1 obsidian:3,1 beye:1,2 bcore:2,2 bear:3,2 bvtol:0,3 rein2:1,3 gyro2:2,3 rein2:3,3 bvtol:4,3 bvtol:1,4 tank_l:2,4 bvtol:3,4 legs:2,6", "p": [{"a": {"s": "ed", "o": "<", "v": 4500}, "k": "ve"}, {"a": {"s": "ed", "o": "<", "v": 4500}, "k": "vthr", "v": 100}, {"a": {"s": "eb", "o": ">", "v": 5}, "k": "right"}, {"a": {"s": "eb", "o": "<", "v": -5}, "k": "left"}, {"a": {"s": "alt", "o": "<", "v": 60}, "k": "vup"}, {"a": {"s": "alt", "o": "<", "v": 60}, "k": "vthr", "v": 100}]},
-{"n": "Fortress", "t": "Bio", "d": "A hovering bastion that refuses to die. An Aegis core and a Quantum Shield soak damage, a Phoenix ember and a Fountain heal every part, and two reactors keep it all powered. Two Heavy VTOLs and two jets hold it at 250 m while it turns to face the nearest enemy.", "s": "ptd:2,0 cannon:3,0 cockpit2:4,0 cannon:5,0 ptd:6,0 obsidian:1,1 beye:2,1 bcore:3,1 gyro2:4,1 bear:5,1 beye:6,1 obsidian:7,1 rein2:1,2 aegis:2,2 phoenix:3,2 reactor:4,2 fount:5,2 qshield:6,2 rein2:7,2 bvtol:0,3 bvtol2:1,3 tank_l:2,3 msl:3,3 reactor:4,3 msl:5,3 tank_l:6,3 bvtol2:7,3 bvtol:8,3 arc:3,4 repair:4,4 arc:5,4 legs:2,5 legs:3,5 legs:5,5 legs:6,5", "pk": "sentry"}];
+{"n": "Fortress", "t": "Bio", "d": "A hovering bastion that refuses to die. An Aegis core and a Quantum Shield soak damage, a Phoenix ember and a Fountain heal every part, and two reactors keep it all powered. Two Heavy VTOLs and two jets hold it at 250 m while it turns to face the nearest enemy.", "s": "ptd:2,0 cannon:3,0 cockpit2:4,0 cannon:5,0 ptd:6,0 obsidian:1,1 beye:2,1 bcore:3,1 gyro2:4,1 bear:5,1 beye:6,1 obsidian:7,1 rein2:1,2 aegis:2,2 phoenix:3,2 reactor:4,2 fount:5,2 qshield:6,2 rein2:7,2 bvtol:0,3 bvtol2:1,3 tank_l:2,3 msl:3,3 reactor:4,3 msl:5,3 tank_l:6,3 bvtol2:7,3 bvtol:8,3 arc:3,4 repair:4,4 arc:5,4 legs:2,5 legs:3,5 legs:5,5 legs:6,5", "pk": "sentry"},
+{"n": "Rock Muncher", "t": "Bio", "d": "A Bio Maw on the nose, a Bio Nose to find the nearest asteroid and a Bio Core to steer. Its program turns to face the rock and drives into it. The Maw eats it and refuels the ship a little.", "s": "bmaw:1,0 bcore:0,1 cockpit:1,1 bnose:2,1 gyro:1,2 tank_l:1,3 liquid:0,5 liquid:1,5 liquid:2,5", "pk": "muncher"},
+{"n": "Ore Hound", "t": "Bio", "d": "Two VTOL jets, a Bio Nose and four cargo bays. The Nose finds the nearest pickup or ore, the jets fly to it, and the Inner Ear stops it scraping the ground. Park it near a field of ore and go and make a tea.", "s": "bcore:0,0 cockpit:1,0 bnose:2,0 bear:0,1 gyro:1,1 cargo:2,1 cargo:0,2 tank_m:1,2 cargo:2,2 bvtol:0,3 legs:1,3 bvtol:2,3", "pk": "hound"},
+{"n": "Cursor Drone", "t": "Bio", "d": "Two VTOL jets and a Bio Nose that watches your mouse pointer. Move the mouse over the flight view and the drone points its nozzles at it and follows, turning to face it. A very small, very obedient dog.", "s": "cockpit:1,0 bcore:0,1 gyro:1,1 bnose:2,1 bvtol:0,2 tank_m:1,2 bvtol:2,2 legs:1,3", "pk": "chaser"},
+{"n": "Snaaaaaaake", "t": "Silly", "d": "A very long snake: a golden head, a Dyson-powered reactor core, then three linked segments joined by ropes and latches, with a swarm-launcher tail. Saw blades all the way down both sides. It takes up a lot of the grid and a lot of the shop.", "s": "rhead:26,4 goldplate:25,4 goldplate:27,4 goldplate:25,5 goldplate:27,3 goldplate:27,5 reactor:25,2 reactor:26,2 reactor:27,2 reactor:28,3 reactor:28,5 reactor:24,5 reactor:24,3 reactor:24,2 reactor:28,2 dyson:22,3 dyson:29,3 dyson:22,6 dyson:29,6 dyson:24,7 dyson:27,7 strafe3:22,2 strafe3:23,2 strafe3:29,2 strafe3:30,2 anchor:26,7 anchor:26,8 anchor:26,9 singular:24,10 singular:27,10 ejs:26,5 dpod:26,6 bastion:27,6 bastion:25,6 goldplate:26,3 goldplate:25,3 condenser:24,6 condenser:28,6 condenser:28,4 condenser:24,4 amp:26,10 amp:26,11 sphere:24,1 sphere:25,1 sphere:26,1 sphere:27,1 sphere:28,1 rein2:26,12 rein2:26,13 rope:26,15@1 saw:21,3 saw:21,2 saw:21,1 saw:22,1 saw:22,0 saw:30,0 saw:30,1 saw:31,1 saw:31,2 saw:31,3 saw:23,0 saw:24,0 saw:25,0 saw:26,0 saw:27,0 saw:28,0 saw:29,0 saw:21,4 saw:21,5 saw:21,6 saw:21,7 saw:21,8 saw:21,9 saw:22,9 saw:22,10 saw:22,11 saw:23,11 saw:31,4 saw:31,5 saw:31,6 saw:31,7 saw:31,8 saw:31,9 saw:30,9 saw:30,10 saw:30,11 saw:29,11 saw:26,16 saw:25,16 saw:24,16 saw:23,16 saw:22,17 saw:21,18 saw:27,16 saw:28,16 saw:29,16 saw:30,17 saw:31,18 saw:31,19 saw:31,20 saw:30,18 saw:29,17 saw:23,17 saw:22,18 saw:21,19 saw:21,20 saw:21,21 saw:31,21 saw:31,22 saw:21,22 saw:22,23 saw:23,23 saw:30,23 saw:29,23 saw:30,22 saw:22,22 saw:24,23 saw:28,23 fusion:25,23 fusion:27,23 miser:26,23 miser:26,24 miser:25,22 miser:27,22 miser:26,22 rope:26,26@1 saw:26,27 saw:25,27 saw:24,27 saw:23,27 saw:22,28 saw:21,29 saw:27,27 saw:28,27 saw:29,27 saw:30,28 saw:31,29 saw:31,30 saw:31,31 saw:30,29 saw:29,28 saw:23,28 saw:22,29 saw:21,30 saw:21,31 saw:21,32 saw:31,32 saw:31,33 saw:21,33 saw:22,34 saw:23,34 saw:30,34 saw:29,34 saw:30,33 saw:22,33 saw:24,34 saw:28,34 fusion:25,34 fusion:27,34 miser:26,34 miser:26,35 miser:25,33 miser:27,33 miser:26,33 rope:26,37@1 saw:26,38 saw:25,38 saw:24,38 saw:23,38 saw:22,39 saw:21,40 saw:27,38 saw:28,38 saw:29,38 saw:30,39 saw:31,40 saw:31,41 saw:31,42 saw:30,40 saw:29,39 saw:23,39 saw:22,40 saw:21,41 saw:21,42 saw:21,43 saw:31,43 saw:31,44 saw:21,44 saw:22,45 saw:23,45 saw:30,45 saw:29,45 saw:30,44 saw:22,44 saw:24,45 saw:28,45 fusion:25,45 fusion:27,45 miser:26,45 miser:26,46 miser:25,44 miser:27,44 miser:26,44 linkcargo:25,17 linkcargo:26,17 linkcargo:27,17 linkcargo:24,18 linkcargo:25,18 linkcargo:26,18 linkcargo:27,18 linkcargo:28,18 linkcargo:30,19 linkcargo:29,19 linkcargo:28,19 linkcargo:27,19 linkcargo:26,19 linkcargo:25,19 linkcargo:24,19 linkcargo:23,19 linkcargo:22,19 linkcargo:22,20 linkcargo:23,20 linkcargo:24,20 linkcargo:25,20 linkcargo:26,20 linkcargo:27,20 linkcargo:28,20 linkcargo:29,20 linkcargo:30,20 linkcargo:30,21 linkcargo:28,21 linkcargo:27,21 linkcargo:26,21 linkcargo:25,21 linkcargo:24,21 linkcargo:22,21 linkcargo:24,22 linkcargo:28,22 hs:24,28 hs:25,28 hs:26,28 hs:27,28 hs:28,28 hs:25,29 hs:27,29 hs:24,30 hs:26,30 hs:28,30 hs:25,31 hs:27,31 hs:24,32 hs:26,32 hs:28,32 hs:24,33 hs:28,33 reactor:24,29 reactor:26,29 reactor:28,29 reactor:25,30 reactor:27,30 reactor:24,31 reactor:26,31 reactor:28,31 reactor:25,32 reactor:27,32 reactor:23,30 reactor:29,30 arc:22,32 arc:23,32 arc:29,32 arc:30,32 msl:22,31 msl:22,30 msl:30,31 msl:30,30 ptd:23,31 ptd:23,9 ptd:29,9 ptd:23,1 ptd:29,1 ptd:24,17 ptd:23,22 ptd:28,17 ptd:29,22 pulse:26,39 pulse:25,39 pulse:27,39 pulse:24,39 pulse:28,39 grap:23,40 grap:29,40 swarm:25,40 swarm:26,40 swarm:27,40 swarm:28,40 latch:26,14@1 latch:26,25@1 latch:26,36@1 swarm:24,40 swarm:24,41 swarm:25,41 swarm:26,41 swarm:27,41 swarm:28,41 swarm:30,42 swarm:28,42 swarm:27,42 swarm:26,42 swarm:24,42 swarm:25,42 swarm:23,42 swarm:22,42 swarm:23,43 swarm:24,43 swarm:25,43 swarm:26,43 swarm:27,43 swarm:28,43 swarm:29,43 swarm:29,42 swarm:28,44 swarm:24,44 ptd:29,31 ptd:30,41 ptd:30,43 ptd:22,41 ptd:22,43 strafe3:23,10 strafe3:29,10 strafe3:23,18 strafe3:23,21 strafe3:29,18 strafe3:29,21 strafe3:23,29 strafe3:23,33 strafe3:29,29 strafe3:29,33 strafe3:23,41 strafe3:23,44 strafe3:29,41 strafe3:29,44"}];
 // ---------- Bio Lab (gallery view) ----------
 let galView='builds';
 const BIOLAB={
@@ -1210,7 +1224,16 @@ const BIOLAB={
  bvtol2:{role:'Muscle',sum:'The same swivelling nozzle, in a bigger body.',
   tips:['Has every VTOL action the small jet has, with about four times the push (9500 against 2400).','Burns 8 fuel a second at full throttle, so give it a proper tank.','One Heavy VTOL lifts what would take four VTOL Jets. Ideal for cargo haulers and big ships.'],
   pair:'an Inner Ear and a big tank. Use Staircase or Auto-hover to hold height under a heavy load.'}};
+BIOLAB.bnose={role:'Sense',sum:'Smells out rocks, loot and your mouse pointer.',
+  tips:['Reports the distance and bearing of three things: the nearest asteroid, the nearest pickup or ore, and the mouse pointer.','Range for rocks and pickups is 1500 m plus 700 m for each extra nose, up to 4000 m.','The mouse pointer is sensed anywhere on the flight view, but only while the pointer is over it, and not in Stellar Speedsters.','With nothing in range, those rules are off, even ones with NOT ticked.'],
+  pair:'VTOL jets to fly at rocks, loot or the cursor, or Rotate rules to aim fixed weapons at the mouse.'};
+BIOLAB.bmaw={role:'Mouth',sum:'Eats asteroids and enemy bullets that come close.',
+  tips:['Needs no Bio Core: it feeds on its own. Mount it on the front, facing the way you fly.','Rocks take a few bites. Each eaten rock gives back a little fuel, and now and then a fish (up to 60 a flight).','Enemy bullets that touch it simply vanish, so it works as a point defense too.','Eaten rocks drop no ore. For mining, use the rule that keeps its mouth shut near rocks.'],
+  pair:'a Bio Nose and the Rock muncher program, or just fly into a belt and let it work.'};
 const BIOKITS=[
+ {n:'Ore hound',p:{bcore:1,bnose:1,bear:1,bvtol:2},x:'a cargo bay or loot vacuum',d:'The Nose finds the closest pickup or ore and the jets fly you to it. Add cargo bays and let it do the shopping.',t:['hound']},
+ {n:'Rock muncher',p:{bnose:1,bmaw:1,bcore:1},x:'any engines',d:'A Maw on the nose, a Nose to find rocks and a Core to steer. It chases asteroids and eats them, refuelling as it goes.',t:['muncher','shut']},
+ {n:'Cursor drone',p:{bcore:1,bnose:1,bvtol:2},x:'a cockpit and a tank',d:'Jets that follow your mouse pointer. Move the mouse over the flight view to steer. Great for hovering gunships that need to be pushed around by hand.',t:['chaser','mouseaim']},
  {n:'Self-hovering lifter',p:{bcore:1,bear:1,bvtol:2},x:'a cockpit and a tank',d:'The smallest ship that flies itself. Put one jet on each side of the cockpit, aim them up, and let the program hold the height while you do something else. Hovering needs thrust/weight above 1, and 2 or more is comfortable.',t:['hover','stair','lift']},
  {n:'Soft-landing capsule',p:{bcore:1,bear:1,bvtol:2},x:'landing legs',d:'Add legs and let the lander program catch you before the ground does. Great for fragile cargo and for ships that cannot afford a hard landing.',t:['lander','touch','guard']},
  {n:'Hunter drone',p:{bcore:1,bear:1,beye:1,bvtol:2},x:'autocannons or missile pods',d:'Weapons fire on their own at anything in range. The program flies the ship to put enemies where the guns can reach them, and turns to keep them in front.',t:['chase','strafe','sentry','hitrun']},
@@ -1218,14 +1241,14 @@ const BIOKITS=[
  {n:'Charge drone',p:{bcore:1,beye:1},x:'any engines and weapons',d:'The cheapest way to use a Bio Eye. It turns the ship toward the nearest enemy and drives at it on the normal Thrust key. No Inner Ear and no VTOL.',t:['charger']},
  {n:'Heavy hauler',p:{bcore:1,bear:1,bvtol2:2},x:'cargo bays and a big tank',d:'Two Heavy VTOLs lift a cargo ship that small jets could never carry. Staircase or Auto-hover holds a steady altitude with a full load.',t:['hover','stair','guard']},
  {n:'Escape artist',p:{bcore:1},x:'an Ejector Seat',d:'A Bio Core watching the hull. The moment too much has been shot off, it pulls the Ejector Seat handle for you.',t:['eject']}];
-function bioUnlocks(id){const t={bcore:'core',bear:'ear',beye:'eye',bvtol:'vtol',bvtol2:'vtol'}[id],
+function bioUnlocks(id){const t={bcore:'core',bear:'ear',beye:'eye',bvtol:'vtol',bvtol2:'vtol',bnose:'nose',bmaw:'maw'}[id],
  lab=(s,nd)=>{const o=nd.filter(x=>x&&x!=t&&x!='core');return(s.indexOf('Hold tilt')==0?'Hold a tilt angle (it steers for you)':shortL(s))+(o.length?' (with '+o.map(x=>PNEED[x].replace(/^an? /,'')).join(' + ')+')':'')};
  return{c:PCOND.filter(q=>q[3]==t).map(q=>lab(q[1],[q[3]])),a:PACT.filter(q=>t=='core'?!q[4]:q[4].split(' ').includes(t)).map(q=>lab(q[1],q[4].split(' ')))}}
 function bioPart(id){const c=COMP[id],b=BIOLAB[id],u=bioUnlocks(id),own=S.own.includes(id),chips=(l,cl)=>'<div class="chips'+(cl?' '+cl:'')+'">'+l.map(x=>'<span>'+pEsc(x)+'</span>').join('')+'</div>';
  return'<div class="biocard"><img src="'+icon(id,72)+'" alt=""><div><b>'+c.n+'</b> <span class="tag">'+b.role+'</span> <span class="dim">'+c.w+'×'+c.h+' · mass '+c.m+' · '+c.hp+' HP'+(c.f?' · '+c.f+' thrust for '+c.use+' fuel/s':'')+'</span><br><span class="dim">'+b.sum+'</span><ul>'+b.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+(u.c.length?'<div class="dim">Lets rules sense:</div>'+chips(u.c):'')+(u.a.length?'<div class="dim">Lets rules do:</div>'+chips(u.a,'act'):'')+'<div class="dim">Works well with '+b.pair+'</div><div style="margin-top:6px">'+(own?'<span style="color:var(--mint)">✓ Owned</span>':'<span style="color:var(--org)">Not owned yet · '+c.fish+' fish in the Fish Shop</span>')+'</div></div></div>'}
 function bioKit(k){const ents=Object.entries(k.p),miss=ents.filter(([id])=>!S.own.includes(id)),cost=miss.reduce((s,[id,n])=>s+COMP[id].fish*n,0);
  return'<div class="biocard kit"><div><b>'+k.n+'</b><br><span>'+ents.map(([id,n])=>n+'× '+COMP[id].n).join(' · ')+(k.x?' <span class="dim">+ '+k.x+'</span>':'')+'</span><br><span class="dim">'+k.d+'</span><br><span style="font-size:12px;color:'+(cost?'var(--org)':'var(--mint)')+'">'+(cost?'Still to buy: '+cost+' fish':'You own every Bio part this needs')+'</span><div class="chips">'+k.t.map(p=>'<button data-bp="'+p+'">Load program: '+PTPL[p].n+'</button>').join('')+'</div></div></div>'}
-function bioLab(all){const ids=['bcore','bear','beye','bvtol','bvtol2'].filter(id=>COMP[id]),own=ids.filter(id=>S.own.includes(id)).length,ex=ruleText(tplRules([LAND_R[1]])[0]),bb=all.filter(o=>o.g.t=='Bio').sort(galSort);
+function bioLab(all){const ids=['bcore','bear','beye','bnose','bmaw','bvtol','bvtol2'].filter(id=>COMP[id]),own=ids.filter(id=>S.own.includes(id)).length,ex=ruleText(tplRules([LAND_R[1]])[0]),bb=all.filter(o=>o.g.t=='Bio').sort(galSort);
  return'<p class="dim">Bio parts are living machines that fly your ship for you. You own <b>'+own+' of '+ids.length+'</b>. They cost fish from the Fish Shop and appear under the Bio tab in the builder. Here is what each one does, how to combine them, and some ready-made ships to start from.</p>'
  +'<div class="biflow"><div><b>1 · Sense</b>The Inner Ear and Bio Eye turn the world into numbers: altitude, speed, tilt, enemy distance.</div><i>→</i><div><b>2 · Think</b>The Bio Core checks your rules from top to bottom, many times a second.</div><i>→</i><div><b>3 · Act</b>Rules that match press keys for you, swivel and throttle VTOL jets, stage, eject or flip signals.</div></div>'
  +'<div class="bioex"><b>A rule looks like this:</b><br>'+pEsc(ex)+'<br><span class="dim">Write your own in Program (top bar), or start from one of the '+Object.keys(PTPL).length+' premade programs there.</span></div>'
@@ -1643,13 +1666,13 @@ function lnameSet(items){if(typeof SPD!=='undefined'&&SPD.quiet)return;const e=d
 const CONFC=['#ff4d6d','#ffd166','#06d6a0','#4cc9f0','#b78cff','#ffffff'];
 // ===== BIO PROGRAMMING: Bio Core runs rules; Inner Ear / Bio Eye give it senses; VTOL jets swivel to any angle =====
 const DEG=Math.PI/180,wrapA=a=>{a=(a+Math.PI)%(2*Math.PI);if(a<0)a+=2*Math.PI;return a-Math.PI};
-const PCOND=[['always','Always',0,'core'],['alt','Altitude (m)',1,'ear'],['vs','Vertical speed (m/s, up is +)',1,'ear'],['hs','Sideways speed (m/s, right is +)',1,'ear'],['spd','Speed (m/s)',1,'ear'],['tilt','Tilt (degrees, clockwise is +)',1,'ear'],['spin','Spin (degrees/s, clockwise is +)',1,'ear'],['fuel','Fuel (%)',1,'core'],['integ','Ship integrity (%)',1,'core'],['time','Time since launch (s)',1,'core'],['pulse','Pulse: on for N s, then off for N s',2,'core'],['ed','Enemy distance (m)',1,'eye'],['eb','Enemy bearing (degrees, right is +)',1,'eye'],['kw','Player holds Thrust',0,'core'],['ks','Player holds Reverse',0,'core'],['ka','Player holds Rotate left',0,'core'],['kd','Player holds Rotate right',0,'core'],['sig','Signal is on',3,'core']];
-const PACT=[['thrust','Hold Thrust',0,0,''],['rev','Hold Reverse',0,0,''],['left','Hold Rotate left',0,0,''],['right','Hold Rotate right',0,0,''],['boost','Hold Boost',0,0,''],['brake','Hold Brake',0,0,''],['p1','Hold Piston channel 1',0,0,''],['p2','Hold Piston channel 2',0,0,''],['p3','Hold Piston channel 3',0,0,''],['p4','Hold Piston channel 4',0,0,''],
- ['vang','VTOL: point at angle (degrees from the nose, right is +)',1,0,'vtol'],['vup','VTOL: point straight up, away from gravity',0,0,'vtol'],['vfv','VTOL: point against my velocity (brake)',0,0,'vtol'],['ve','VTOL: point at the nearest enemy',0,0,'vtol eye'],['vf','VTOL: point away from the nearest enemy',0,0,'vtol eye'],['vthr','VTOL: throttle (%)',1,100,'vtol'],['vsp','VTOL: splay (degrees, left and right nozzles tilt apart)',1,10,'vtol'],
+const PCOND=[['always','Always',0,'core'],['alt','Altitude (m)',1,'ear'],['vs','Vertical speed (m/s, up is +)',1,'ear'],['hs','Sideways speed (m/s, right is +)',1,'ear'],['spd','Speed (m/s)',1,'ear'],['tilt','Tilt (degrees, clockwise is +)',1,'ear'],['spin','Spin (degrees/s, clockwise is +)',1,'ear'],['fuel','Fuel (%)',1,'core'],['integ','Ship integrity (%)',1,'core'],['time','Time since launch (s)',1,'core'],['pulse','Pulse: on for N s, then off for N s',2,'core'],['ed','Enemy distance (m)',1,'eye'],['eb','Enemy bearing (degrees, right is +)',1,'eye'],['ad','Nearest asteroid distance (m)',1,'nose'],['ab','Nearest asteroid bearing (degrees, right is +)',1,'nose'],['pd','Nearest pickup or ore distance (m)',1,'nose'],['pb','Nearest pickup or ore bearing (degrees, right is +)',1,'nose'],['md','Mouse pointer distance (m)',1,'nose'],['mb','Mouse pointer bearing (degrees, right is +)',1,'nose'],['kw','Player holds Thrust',0,'core'],['ks','Player holds Reverse',0,'core'],['ka','Player holds Rotate left',0,'core'],['kd','Player holds Rotate right',0,'core'],['sig','Signal is on',3,'core']];
+const PACT=[['thrust','Hold Thrust',0,0,''],['rev','Hold Reverse',0,0,''],['left','Hold Rotate left',0,0,''],['right','Hold Rotate right',0,0,''],['boost','Hold Boost',0,0,''],['laser','Hold Mining Laser',0,0,''],['mawoff','Maw: keep the mouth shut',0,0,'maw'],['brake','Hold Brake',0,0,''],['p1','Hold Piston channel 1',0,0,''],['p2','Hold Piston channel 2',0,0,''],['p3','Hold Piston channel 3',0,0,''],['p4','Hold Piston channel 4',0,0,''],
+ ['vang','VTOL: point at angle (degrees from the nose, right is +)',1,0,'vtol'],['vup','VTOL: point straight up, away from gravity',0,0,'vtol'],['vfv','VTOL: point against my velocity (brake)',0,0,'vtol'],['ve','VTOL: point at the nearest enemy',0,0,'vtol eye'],['vf','VTOL: point away from the nearest enemy',0,0,'vtol eye'],['va','VTOL: point at the nearest asteroid',0,0,'vtol nose'],['vp','VTOL: point at the nearest pickup or ore',0,0,'vtol nose'],['vm','VTOL: point at the mouse pointer',0,0,'vtol nose'],['vthr','VTOL: throttle (%)',1,100,'vtol'],['vsp','VTOL: splay (degrees, left and right nozzles tilt apart)',1,10,'vtol'],
  ['hover','Hover at altitude (m)',1,300,'vtol ear'],['level','Hold tilt at (degrees), steering for you',1,0,'ear'],
  ['stage','Fire decouplers (once)',0,0,''],['conf','Fire confetti cannons (once)',0,0,''],['eject','Eject (once)',0,0,''],
  ['sset','Signal: turn on',3,0,''],['sclr','Signal: turn off',3,0,''],['stog','Signal: toggle (once)',3,0,''],['sfol','Signal: copy this rule (on while true)',3,0,'']];
-const PNEED={core:'a Bio Core',ear:'an Inner Ear',eye:'a Bio Eye',vtol:'a VTOL Jet'},PKEY={thrust:'thrust',rev:'reverse',left:'left',right:'right',boost:'boost',brake:'brake',p1:'pis1',p2:'pis2',p3:'pis3',p4:'pis4'};
+const PNEED={core:'a Bio Core',ear:'an Inner Ear',eye:'a Bio Eye',vtol:'a VTOL Jet',nose:'a Bio Nose',maw:'a Bio Maw'},PKEY={laser:'laser',thrust:'thrust',rev:'reverse',left:'left',right:'right',boost:'boost',brake:'brake',p1:'pis1',p2:'pis2',p3:'pis3',p4:'pis4'};
 const newCond=()=>({s:'always',o:'>',v:0,n:1,x:0}),newRule=()=>({a:newCond(),g:'',b:newCond(),k:'thrust',v:0,n:1});
 const prog=()=>{if(!S.prog||!Array.isArray(S.prog.rules))S.prog={rules:[]};return S.prog};
 const LAND_R=[{a:{s:'always'},k:'vup'},{a:{s:'alt',o:'<',v:400},g:'and',b:{s:'vs',o:'<',v:-12},k:'vthr',v:100},{a:{s:'alt',o:'<',v:80},g:'and',b:{s:'vs',o:'<',v:-5},k:'vthr',v:100},{a:{s:'always'},k:'level',v:0}];
@@ -1673,9 +1696,15 @@ const PTPL={
  guard:{n:'Ground guard',c:'Safety',d:'You fly, it only steps in. Under 150 m and falling faster than 10 m/s, it points the jets up and goes to full throttle.',r:[{a:{s:'alt',o:'<',v:150},g:'and',b:{s:'vs',o:'<',v:-10},k:'vup'},{a:{s:'alt',o:'<',v:150},g:'and',b:{s:'vs',o:'<',v:-10},k:'vthr',v:100}]},
  eject:{n:'Auto-eject',c:'Safety',d:'Pulls the Ejector Seat for you once the ship is down to 35% of its parts. Press Space for the parachute on the way down.',x:'an Ejector Seat',r:[{a:{s:'integ',o:'<',v:35},k:'eject'}]},
  bounce:{n:'Bouncing ball',c:'Fun',d:'Pushes up whenever the ship dips under 60 m and coasts above it, so it bounces like a rubber ball.',r:[{a:{s:'always'},k:'vup'},{a:{s:'always'},k:'level',v:0},{a:{s:'alt',o:'<',v:60},k:'vthr',v:100}]},
+ miner:{n:'Autominer',c:'Mining',d:'Turns toward the nearest asteroid, drives at it until it is close, then holds the mining lasers on it. Works on ordinary rockets, no VTOL needed.',x:'Mining Lasers',r:[{a:{s:'ab',o:'>',v:6},k:'right'},{a:{s:'ab',o:'<',v:-6},k:'left'},{a:{s:'ad',o:'>',v:200},g:'and',b:{s:'ad',o:'<',v:3500},k:'thrust'},{a:{s:'ad',o:'<',v:280},k:'laser'}]},
+ muncher:{n:'Rock muncher',c:'Mining',d:'Turns to face the nearest asteroid and drives straight at it. Made for the Bio Maw, which does the eating.',x:'a Bio Maw',r:[{a:{s:'ab',o:'>',v:6},k:'right'},{a:{s:'ab',o:'<',v:-6},k:'left'},{a:{s:'ad',o:'>',v:60},g:'and',b:{s:'ad',o:'<',v:3500},k:'thrust'}]},
+ shut:{n:'Mouth shut near rocks',c:'Mining',d:'Add this to a mining program on a ship that also has a Bio Maw. Within 400 m of a rock the Maw stays shut, so the lasers get the ore instead of the Maw eating it.',x:'a Bio Maw',r:[{a:{s:'ad',o:'<',v:400},k:'mawoff'}]},
+ hound:{n:'Loot hound',c:'Mining',d:'Points the VTOL jets at the nearest pickup or ore and flies at it, turning to face it and never dropping under 60 m. Pair it with a cargo bay or a loot vacuum.',r:[{a:{s:'pd',o:'<',v:3500},k:'vp'},{a:{s:'pd',o:'>',v:40},g:'and',b:{s:'pd',o:'<',v:3500},k:'vthr',v:60},{a:{s:'pb',o:'>',v:8},k:'right'},{a:{s:'pb',o:'<',v:-8},k:'left'},{a:{s:'alt',o:'<',v:60},k:'vup'},{a:{s:'alt',o:'<',v:60},k:'vthr',v:100}]},
+ chaser:{n:'Cursor chaser',c:'Fun',d:'The VTOL jets follow your mouse pointer: they point at it and push whenever it is more than 120 m away, and the ship turns to face it. Move the mouse over the flight view to steer.',r:[{a:{s:'md',o:'>',v:60},k:'vm'},{a:{s:'md',o:'>',v:120},k:'vthr',v:80},{a:{s:'mb',o:'>',v:6},k:'right'},{a:{s:'mb',o:'<',v:-6},k:'left'}]},
+ mouseaim:{n:'Mouse aim',c:'Fun',d:'Turns the ship to face the mouse pointer so fixed weapons shoot where you point. Thrust stays on your own key.',r:[{a:{s:'mb',o:'>',v:4},k:'right'},{a:{s:'mb',o:'<',v:-4},k:'left'}]},
  wiggle:{n:'Wiggle',c:'Fun',d:'Rotates left for a second, then right for a second, forever. Needs nothing but a Bio Core.',r:[{a:{s:'pulse',v:1},k:'left'},{a:{s:'pulse',v:1,x:1},k:'right'}]}};
 // ----- premade program helpers -----
-const PNEEDORDER=['core','ear','eye','vtol'],PCATS=['All','Flight','Landing','Combat','Safety','Fun'];
+const PNEEDORDER=['core','ear','eye','nose','maw','vtol'],PCATS=['All','Flight','Landing','Combat','Mining','Safety','Fun'];
 let progCat='All',progMsg='';
 function pEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function shortL(s){return s.replace(/ \(.*$/,'')}
@@ -1703,20 +1732,27 @@ const tplRules=t=>t.map(r=>Object.assign(newRule(),r,{a:Object.assign(newCond(),
 function pgSense(F,W){const g=Math.hypot(F.gsx||0,F.gsy||0);let ux=0,uy=-1;if(g>1e-3){ux=-F.gsx/g;uy=-F.gsy/g}
  const rx=-uy,ry=ux,nx=Math.sin(F.a),ny=-Math.cos(F.a),vs=F.vx*ux+F.vy*uy,hs=F.vx*rx+F.vy*ry,spd=Math.hypot(F.vx,F.vy),o={ear:F.n.bear>0,eye:F.n.beye>0,g:F.gl||0,ua:Math.atan2(ux,-uy),va:Math.atan2(F.vx,-F.vy),vs,hs,spd,alt:F.alt||0,tilt:Math.atan2(nx*rx+ny*ry,nx*ux+ny*uy)/DEG,spin:(F.w||0)/DEG,en:null};
  if(o.eye){const R=Math.min(6000,2000+1000*F.n.beye);let best=1e9;for(const e of W.en||[]){if(e.hp<=0)continue;const d=Math.hypot(e.x-F.x,e.y-F.y)-e.r;if(d<best&&d<R){best=d;o.en=e;o.ed=d;o.ea=Math.atan2(e.x-F.x,-(e.y-F.y));o.eb=wrapA(o.ea-F.a)/DEG}}}
+ o.nose=F.n.bnose>0;
+ if(o.nose){const R=Math.min(4000,1500+700*F.n.bnose);let bd=1e9,q=null;
+  for(const a of W.ast||[]){if(a.dead)continue;const d=Math.hypot(a.x-F.x,a.y-F.y)-a.r;if(d<bd&&d<R){bd=d;q=a}}
+  if(q){o.ast=q;o.ad=Math.max(0,bd);o.aa=Math.atan2(q.x-F.x,-(q.y-F.y));o.ab=wrapA(o.aa-F.a)/DEG}
+  bd=1e9;q=null;for(const k of W.pk||[]){if(k.got)continue;const d=Math.hypot(k.x-F.x,k.y-F.y);if(d<bd&&d<R){bd=d;q=k}}
+  if(q){o.pk=q;o.pd=bd;o.pa=Math.atan2(q.x-F.x,-(q.y-F.y));o.pb=wrapA(o.pa-F.a)/DEG}
+  const mp=noseMouse(F);if(mp){o.mw=mp;o.md=mp.d;o.ma=Math.atan2(mp.x-F.x,-(mp.y-F.y));o.mb=wrapA(o.ma-F.a)/DEG}}
  return o}
 function evalCond(c,F,sn,pg){const d=PCOND.find(q=>q[0]==c.s);if(!d)return false;let r,v;
- if(d[3]=='ear'&&!sn.ear)return false;if(d[3]=='eye'&&(!sn.eye||!sn.en))return false;
+ if(d[3]=='ear'&&!sn.ear)return false;if(d[3]=='eye'&&(!sn.eye||!sn.en))return false;if(d[3]=='nose'){const nk={ad:'ast',ab:'ast',pd:'pk',pb:'pk',md:'mw',mb:'mw'}[c.s];if(!sn.nose||!sn[nk])return false}
  switch(c.s){case'always':r=true;break;case'alt':v=sn.alt;break;case'vs':v=sn.vs;break;case'hs':v=sn.hs;break;case'spd':v=sn.spd;break;case'tilt':v=sn.tilt;break;case'spin':v=sn.spin;break;
   case'fuel':v=F.fm>0?F.fuel/F.fm*100:0;break;case'integ':v=F.n0>0?F.parts.filter(p=>p.alive).length/F.n0*100:0;break;case'time':v=F.t;break;
   case'pulse':{const N=Math.max(.2,+c.v||1);r=Math.floor(F.t/N)%2==0;break}
-  case'ed':v=sn.ed;break;case'eb':v=sn.eb;break;
+  case'ed':v=sn.ed;break;case'eb':v=sn.eb;break;case'ad':v=sn.ad;break;case'ab':v=sn.ab;break;case'pd':v=sn.pd;break;case'pb':v=sn.pb;break;case'md':v=sn.md;break;case'mb':v=sn.mb;break;
   case'kw':r=!!keys[B.thrust];break;case'ks':r=!!keys[B.reverse];break;case'ka':r=!!keys[B.left];break;case'kd':r=!!keys[B.right];break;
   case'sig':r=!!pg.sig[(c.n|0)-1];break}
  if(v!==undefined)r=c.o=='<'?v<(+c.v||0):v>(+c.v||0);
  return c.x?!r:!!r}
 function evalRule(r,F,sn,pg){const A=evalCond(r.a,F,sn,pg);if(!r.g)return A;const B2=evalCond(r.b,F,sn,pg);return r.g=='and'?A&&B2:r.g=='or'?A||B2:A!==B2}
 function progStep(F,W,dt){const pg=F.pg||(F.pg={res:[],sig:[0,0,0,0,0,0,0,0],act:0}),rules=prog().rules,slots=Math.min(32,8*F.n.bcore),sn=pgSense(F,W),prev={};
- let vt=0,hover=null,level=null,act=0;
+ let vt=0,hover=null,level=null,act=0;F.mawShut=0;
  const hold=code=>{if(!(code in prev))prev[code]=keys[code];keys[code]=true};
  for(let i=0;i<Math.min(slots,rules.length);i++){const r=rules[i],res=evalRule(r,F,sn,pg),was=pg.res[i],k=r.k,v=+r.v||0,n=Math.min(8,Math.max(1,r.n|0))-1;pg.res[i]=res;if(res)act++;
   if(k=='sfol'){pg.sig[n]=res?1:0;continue}
@@ -1724,6 +1760,7 @@ function progStep(F,W,dt){const pg=F.pg||(F.pg={res:[],sig:[0,0,0,0,0,0,0,0],act
   if(PKEY[k])hold(B[PKEY[k]]);
   else if(k=='vang')F.vta=wrapA(v*DEG);else if(k=='vup')F.vta=wrapA(sn.ua-F.a);
   else if(k=='vfv'){if(sn.spd>3)F.vta=wrapA(sn.va+Math.PI-F.a)}
+  else if(k=='va'){if(sn.ast)F.vta=wrapA(sn.aa-F.a)}else if(k=='vp'){if(sn.pk)F.vta=wrapA(sn.pa-F.a)}else if(k=='vm'){if(sn.mw)F.vta=wrapA(sn.ma-F.a)}else if(k=='mawoff')F.mawShut=1;
   else if(k=='ve'){if(sn.en)F.vta=wrapA(sn.ea-F.a)}else if(k=='vf'){if(sn.en)F.vta=wrapA(sn.ea+Math.PI-F.a)}
   else if(k=='vthr')vt=Math.max(vt,clamp(v/100,0,1));else if(k=='vsp')F.vsp=clamp(v,-90,90)*DEG;
   else if(k=='hover')hover=v;else if(k=='level')level=v;
@@ -1739,13 +1776,13 @@ function progStep(F,W,dt){const pg=F.pg||(F.pg={res:[],sig:[0,0,0,0,0,0,0,0],act
  const tgt=F.vta||0,sp=F.vsp||0,rate=7*dt;
  for(const p of F.parts){if(!p.alive||!p.d.vtol)continue;const side=p.ox<-3?-1:p.ox>3?1:0,d=wrapA(wrapA(tgt+sp*side)-(p.va||0));p.va=wrapA((p.va||0)+clamp(d,-rate,rate))}
  return()=>{for(const k in prev)keys[k]=prev[k]}}
-function progCounts(items){const c={core:0,eye:0,ear:0,vtol:0};for(const it of items){const d=COMP[it.id];if(!d)continue;if(d.bcore)c.core++;if(d.beye)c.eye++;if(d.bear)c.ear++;if(d.vtol)c.vtol++}return c}
+function progCounts(items){const c={core:0,eye:0,ear:0,vtol:0,nose:0,maw:0};for(const it of items){const d=COMP[it.id];if(!d)continue;if(d.bcore)c.core++;if(d.beye)c.eye++;if(d.bear)c.ear++;if(d.vtol)c.vtol++;if(d.bnose)c.nose++;if(d.bmaw)c.maw++}return c}
 function progWarns(R,items){const rules=(S.prog&&S.prog.rules)||[],c=progCounts(items);if(!c.core&&!rules.length)return;
- if(!c.core){if(rules.length&&(c.eye||c.ear||c.vtol))R.warns.push('You have a program but no Bio Core, so it will not run.');return}
+ if(!c.core){if(rules.length&&(c.eye||c.ear||c.vtol||c.nose))R.warns.push('You have a program but no Bio Core, so it will not run.');return}
  const slots=Math.min(32,8*c.core);if(!rules.length){R.warns.push('Bio Core installed but the program is empty. Open Program in the top bar.');return}
  if(rules.length>slots)R.warns.push('The program has '+rules.length+' rules but only '+slots+' fit. Add Bio Cores (up to 4).');
  const need=new Set();rules.slice(0,slots).forEach(r=>{[r.a,r.g?r.b:null].forEach(cn=>{const d=cn&&PCOND.find(q=>q[0]==cn.s);if(d)need.add(d[3])});const a=PACT.find(q=>q[0]==r.k);if(a)a[4].split(' ').forEach(t=>t&&need.add(t))});
- for(const t of ['ear','eye','vtol'])if(need.has(t)&&!c[t])R.warns.push('The program needs '+PNEED[t]+' but the ship has none.')}
+ for(const t of ['ear','eye','nose','maw','vtol'])if(need.has(t)&&!c[t])R.warns.push('The program needs '+PNEED[t]+' but the ship has none.')}
 function stageFire(F){const ds=F.parts.filter(p=>p.alive&&p.d.dec);if(!ds.length)msg('No decouplers left.');else{const lo=Math.max(...ds.map(p=>p.oy)),n0=F.deb.length;F.fprop=1;ds.filter(p=>p.oy>lo-4).forEach(p=>{p.alive=false;F.deb.push(mkDeb(p))});settle();F.fprop=0;F.stages++;
   for(let i=n0;i<F.deb.length;i++){const b=F.deb[i],rx=b.x-F.x,ry=b.y-F.y,d=Math.hypot(rx,ry)||1;b.vx+=rx/d*45;b.vy+=ry/d*45;b.w=rnd(-1.5,1.5)}burst(F.x,F.y,'#ffd166',20,160);F.shake=10;msg('Stage separation!')}}
 function confFire(F){if(F.end)return;if(!F.n.conf){msg('No confetti cannon installed.');return}const cs=F.parts.filter(p=>p.alive&&p.d.conf&&!p.fired);if(!cs.length){msg('The confetti is all gone.');return}
@@ -1797,9 +1834,9 @@ function resize(){const co=G&&G.coop;fc.width=Math.max(co?200:320,innerWidth/(co
 function recalc(){const F=G;let m=0,w=0,cx=0,cy=0;F.parts.forEach(p=>{if(p.alive){const a=Math.abs(p.d.m);m+=p.d.m;w+=a;cx+=p.lx*a;cy+=p.ly*a}});
  if(!w){F.dead=1;return}cx/=w;cy/=w;
  if(F.cx!=null){const dx=(cx-F.cx)*CELL,dy=(cy-F.cy)*CELL,c=Math.cos(F.a),s=Math.sin(F.a);F.x+=dx*c-dy*s;F.y+=dx*s+dy*c}
- F.cx=cx;F.cy=cy;let I=800,cap=0,fm=0,sm=0,rad=10;F.n={hs:0,blink:0,grap:0,brake:0,slow:0,laser:0,legs:0,dec:0,gyro:0,auto:0,chute:0,spoon:0,magnet:0,poster:0,solar:0,field:0,warr:0,ion:0,rep:0,bump:0,cannon:0,arc:0,msl:0,vac:0,fin:0,repel:0,spike:0,ptd:0,flak:0,mine:0,pulse:0,sail:0,cow:0,clover:0,badge:0,piggy:0,gcap:0,cool:0,wheel:0,pis:0,pogo:0,ag:0,eco:0,siph:0,bbox:0,meter:0,idamp:0,ovc:0,hzp:0,rsv:0,stc:0,cbk:0,fsip:0,ins:0,slv:0,nit:0,vern:0,tcomp:0,lic:0,feed:0,tsv:0,gdk:0,swm:0,dpod:0,boom:0,ncore:0,conf:0,ejs:0,fuse:0,bcore:0,beye:0,bear:0,vtol:0};
+ F.cx=cx;F.cy=cy;let I=800,cap=0,fm=0,sm=0,rad=10;F.n={hs:0,blink:0,grap:0,brake:0,slow:0,laser:0,legs:0,dec:0,gyro:0,auto:0,chute:0,spoon:0,magnet:0,poster:0,solar:0,field:0,warr:0,ion:0,rep:0,bump:0,cannon:0,arc:0,msl:0,vac:0,fin:0,repel:0,spike:0,ptd:0,flak:0,mine:0,pulse:0,sail:0,cow:0,clover:0,badge:0,piggy:0,gcap:0,cool:0,wheel:0,pis:0,pogo:0,ag:0,eco:0,siph:0,bbox:0,meter:0,idamp:0,ovc:0,hzp:0,rsv:0,stc:0,cbk:0,fsip:0,ins:0,slv:0,nit:0,vern:0,tcomp:0,lic:0,feed:0,tsv:0,gdk:0,swm:0,dpod:0,boom:0,ncore:0,conf:0,ejs:0,fuse:0,bcore:0,beye:0,bear:0,vtol:0,bnose:0,bmaw:0};
  F.parts.forEach(p=>{p.ox=(p.lx-cx)*CELL;p.oy=(p.ly-cy)*CELL;if(!p.alive)return;const d=p.d;I+=Math.abs(d.m)*(p.ox*p.ox+p.oy*p.oy+(d.w*d.w+d.h*d.h)*CELL*CELL/12);rad=Math.max(rad,Math.hypot(p.ox,p.oy)+8);
-  ['gyro','auto','chute','spoon','magnet','poster','solar','rep','bump','hs','blink','grap','brake','slow','laser','legs','dec','cannon','arc','msl','vac','fin','repel','spike','ptd','flak','mine','pulse','sail','cow','clover','badge','piggy','gcap','cool','wheel','pis','pogo','ag','eco','siph','bbox','meter','idamp','ovc','hzp','rsv','stc','cbk','fsip','ins','slv','nit','vern','tcomp','lic','feed','tsv','gdk','swm','dpod','boom','ncore','conf','ejs','fuse','bcore','beye','bear','vtol'].forEach(k=>{if(d[k])F.n[k]+=d[k]});if(d.shield){F.n.field++;sm+=d.shield}if(d.warr)F.n.warr++;if(d.eng=='ion')F.n.ion++;cap+=p.cg;fm+=p.fu});
+  ['gyro','auto','chute','spoon','magnet','poster','solar','rep','bump','hs','blink','grap','brake','slow','laser','legs','dec','cannon','arc','msl','vac','fin','repel','spike','ptd','flak','mine','pulse','sail','cow','clover','badge','piggy','gcap','cool','wheel','pis','pogo','ag','eco','siph','bbox','meter','idamp','ovc','hzp','rsv','stc','cbk','fsip','ins','slv','nit','vern','tcomp','lic','feed','tsv','gdk','swm','dpod','boom','ncore','conf','ejs','fuse','bcore','beye','bear','vtol','bnose','bmaw'].forEach(k=>{if(d[k])F.n[k]+=d[k]});if(d.shield){F.n.field++;sm+=d.shield}if(d.warr)F.n.warr++;if(d.eng=='ion')F.n.ion++;cap+=p.cg;fm+=p.fu});
  fm/=Math.pow(2,F.n.ncore);sm*=1+.12*Math.min(8,F.n.cbk);F.I=I;F.cap=cap;F.fm=fm;F.shM=sm;F.rad=rad;F.fuel=Math.min(F.fuel,fm);F.sh=Math.min(F.sh,sm);{const mt=m+F.fuel*.02;F.neg=mt<0;F.m=Math.max(Math.abs(mt)*Math.pow(.92,Math.min(8,F.n.idamp)),.5)}F.pw=1+F.n.solar*1.5;F.pd=F.n.ion+F.n.field*.5+F.n.arc*1.2+F.n.ptd*.5+F.n.swm;F.warr=Math.pow(.35,F.n.warr);F.ctl=F.hasC&&F.root.alive;
  while(F.cargo.length>cap)F.cargo.pop();paxSync(F)}
 function pistonMap(){const F=G,P=F.parts;F.pis=[];P.forEach(p=>{p.pm=null});const ri=P.indexOf(F.root),al=i=>P[i].alive;
@@ -3199,7 +3236,7 @@ function spCourse(seed){
   if(best){x=best.x;y=best.y;used.add(best.p)}
   else{for(let t=0;t<60;t++){const an=hd+(R()-.5)*1.6,d=want*(.6+R()*.5);x=px+Math.cos(an)*d;y=py+Math.sin(an)*d;if(clear(x,y))break}}
   cps.push({x,y,r:CR,n:i+1,name:'Checkpoint '+(i+1)});hd=Math.atan2(y-py,x-px);px=x;py=y}
- return cps}
+ SPD.pls=pls;return cps}
 
 // ----- building a ship in a fresh copy of the galaxy -----
 function spMake(p){
@@ -3250,7 +3287,7 @@ function spPass(p,F,cp){
 function spSub(dt){
  for(let p=0;p<2;p++){
   const F=SPD.F[p];spIn(p);const m0=F.mini&&!F.mini.dock?F.mini:F,px=m0.x,py=m0.y;
-  try{step(dt)}catch(err){console.error(err)}
+  try{if(SPD.cpu&&p==1)cpuDrive(p,F,SPD.W[p],dt);step(dt)}catch(err){console.error(err)}
   if(SPD.fin[p]==null&&!SPD.res[p]&&F.root&&F.root.alive){const cp=SPD.cps[SPD.prog[p]];const m1=F.mini&&!F.mini.dock?F.mini:F;if(cp&&segD(m1===m0?px:m1.x,m1===m0?py:m1.y,m1.x,m1.y,cp.x,cp.y)<cp.r+(m1===F?F.rad*.5:6))spPass(p,F,cp)}
   SPD.top[p]=Math.max(SPD.top[p],F.spd||0);spOut()}
  spCollide()}
@@ -3314,7 +3351,7 @@ function spOver(p,c,w,h){
  // HUD
  const rk=spRank(p),hull=clamp(F.parts.reduce((a,q)=>a+(q.alive?q.hp:0),0)/(F.hc0||1),0,1),fuel=F.fm?F.fuel/F.fm:0;
  c.fillStyle='rgba(8,10,24,.66)';c.fillRect(4,4,112,44);c.fillRect(w-116,4,112,44);
- c.textAlign='left';c.font='bold 11px "Courier New"';c.fillStyle=col;c.fillText('PLAYER '+(p+1),9,16);
+ c.textAlign='left';c.font='bold 11px "Courier New"';c.fillStyle=col;c.fillText(SPD.cpu&&p?'CPU':'PLAYER '+(p+1),9,16);
  c.fillStyle=rk==1?'#ffd166':'#c8d2f5';c.fillText(rk==1?'1ST':'2ND',84,16);
  c.font='10px "Courier New"';c.fillStyle='#e3e9ff';c.fillText('CP '+SPD.prog[p]+'/6',9,29);c.fillText(spFmt(SPD.fin[p]!=null?SPD.fin[p]:SPD.t),9,42);
  c.textAlign='right';c.fillStyle='#e3e9ff';c.fillText(Math.round(F.spd||0)+' u/s',w-9,16);
@@ -3322,7 +3359,7 @@ function spOver(p,c,w,h){
  bar(22,fuel,'#6fd3ff','FUEL');bar(33,hull,hull>.5?'#5fe3a1':hull>.25?'#ffd166':'#ff5d5d','HULL');
  c.textAlign='center';
  const T=SPD.toast[p];if(T){c.globalAlpha=Math.min(1,T.t*2);c.fillStyle='#ffd9a8';c.font='bold 12px "Courier New"';c.fillText(T.s,w/2,h-34);c.globalAlpha=1}
- if(SPD.cd>0){c.fillStyle='#fff';c.font='bold 44px "Courier New"';c.fillText(SPD.cd>3?'READY':Math.ceil(SPD.cd),w/2,h*.4);c.fillStyle=col;c.font='bold 11px "Courier New"';c.fillText('PLAYER '+(p+1)+' \u00b7 '+SPKT[p],w/2,h*.4+20)}
+ if(SPD.cd>0){c.fillStyle='#fff';c.font='bold 44px "Courier New"';c.fillText(SPD.cd>3?'READY':Math.ceil(SPD.cd),w/2,h*.4);c.fillStyle=col;c.font='bold 11px "Courier New"';c.fillText(SPD.cpu&&p?'COMPUTER \u00b7 '+CPULV[SPD.lvl]:'PLAYER '+(p+1)+' \u00b7 '+SPKT[p],w/2,h*.4+20)}
  else if(SPD.goT>0){c.globalAlpha=Math.min(1,SPD.goT);c.fillStyle='#5fe3a1';c.font='bold 44px "Courier New"';c.fillText('GO!',w/2,h*.4);c.globalAlpha=1}
  const rs=SPD.res[p];if(rs){c.fillStyle='rgba(120,0,0,.35)';if(!dv)c.fillRect(0,0,w,h);c.fillStyle='#ff8a8a';c.font='bold 18px "Courier New"';c.fillText('WRECKED',w/2,h*.38);c.font='11px "Courier New"';c.fillText(rs.why+' \u00b7 respawn in '+Math.ceil(rs.t),w/2,h*.38+18)}
  if(SPD.fin[p]!=null){c.fillStyle='#5fe3a1';c.font='bold 20px "Courier New"';c.fillText('FINISHED',w/2,h*.3);c.font='12px "Courier New"';c.fillText(spFmt(SPD.fin[p]),w/2,h*.3+18)}
@@ -3341,11 +3378,11 @@ addEventListener('keydown',e=>{
  e.stopImmediatePropagation();
  if(e.code=='Escape'){e.preventDefault();if(!e.repeat)spPause(!SPD.paused);return}
  if(SPD.paused)return;
- for(let p=0;p<2;p++){const a=SPK[p][e.code];if(a){e.preventDefault();if((SPD.cd>0||SPD.res[p])&&['blink','stage','pod','boom','slow','grap','special','auto'].includes(a))continue;spFeed(p,'keydown',B[a],e.repeat)}}},true);
+ for(let p=0;p<2;p++){if(SPD.cpu&&p==1)continue;const a=SPK[p][e.code];if(a){e.preventDefault();if((SPD.cd>0||SPD.res[p])&&['blink','stage','pod','boom','slow','grap','special','auto'].includes(a))continue;spFeed(p,'keydown',B[a],e.repeat)}}},true);
 addEventListener('keyup',e=>{
  if(!SPD.on||!SPD.run||e._sp)return;
  e.stopImmediatePropagation();
- for(let p=0;p<2;p++){const a=SPK[p][e.code];if(a){e.preventDefault();spFeed(p,'keyup',B[a],false)}}},true);
+ for(let p=0;p<2;p++){if(SPD.cpu&&p==1)continue;const a=SPK[p][e.code];if(a){e.preventDefault();spFeed(p,'keyup',B[a],false)}}},true);
 addEventListener('blur',()=>{if(SPD.on)SPD.keys.forEach(k=>{for(const c in k)k[c]=0})});
 
 // ----- screens: setup, design, pause, results -----
@@ -3368,7 +3405,8 @@ spSet.innerHTML=`<div><h2 style="margin-top:0;color:#5fd4ff">STELLAR SPEEDSTERS<
 <p><b style="color:#ff9f43">Player 1</b> may only use <b>W A S D Q E X</b>.<br><b style="color:#5fd4ff">Player 2</b> may only use <b>I J K L U O ,</b>.<br><span class="dim">In the build menu, choose what your three extra keys (Q E X or U O ,) do: mini ship, wheels, pistons and more.</span></p>
 <div class="srow"><label for="spN">Grid size</label><select id="spN"><option value="5">5 x 5</option><option value="7" selected>7 x 7</option><option value="9">9 x 9</option><option value="11">11 x 11</option><option value="13">13 x 13</option></select></div>
 <div class="srow"><label for="spAll">Unlock every part for this race</label><input type="checkbox" id="spAll" checked></div>
-<button class="go" id="spStart">Start designing</button> <button id="spCancel" style="width:100%;margin-top:8px">Cancel</button></div>`;
+<div class="srow"><label for="spLvl">CPU level (for Play CPU)</label><select id="spLvl"><option value="0">Easy</option><option value="1" selected>Normal</option><option value="2">Hard</option></select></div>
+<button class="go" id="spStart">Start designing</button> <button class="go" id="spCpu" style="width:100%;margin-top:8px;border-color:#5fd4ff">Play CPU</button> <button id="spCancel" style="width:100%;margin-top:8px">Cancel</button></div>`;
 document.body.appendChild(spSet);
 const spPz=document.createElement('div');spPz.id='sppause';
 spPz.innerHTML=`<div><h2 style="margin-top:0;color:#5fd4ff">Paused</h2><p class="dim">Esc to resume.</p><button class="go" id="spResume">Resume</button> <button id="spQuit" style="width:100%;margin-top:8px">Quit race</button></div>`;
@@ -3379,12 +3417,13 @@ $('#spResume').onclick=()=>spPause(false);
 $('#spQuit').onclick=()=>{spPause(false);spExit()};
 $('#spgo').onclick=()=>spSet.classList.add('on');
 $('#spCancel').onclick=()=>spSet.classList.remove('on');
-$('#spStart').onclick=()=>{spSet.classList.remove('on');spBegin(+$('#spN').value,$('#spAll').checked)};
+$('#spStart').onclick=()=>{spSet.classList.remove('on');spBegin(+$('#spN').value,$('#spAll').checked,0)};
+$('#spCpu').onclick=()=>{spSet.classList.remove('on');spBegin(+$('#spN').value,$('#spAll').checked,1)};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&spSet.classList.contains('on')){e.stopPropagation();spSet.classList.remove('on')}},true);
 
 function spStarter(N){const m=Math.floor((N-1)/2);return[{id:'cockpit',x:m,y:0},{id:'hull',x:m,y:1},{id:'tank_s',x:m,y:2},{id:S.own.includes('liquid')?'liquid':'solid',x:m,y:3}].filter(i=>i.y<N)}
-function spBegin(N,all){
- if(SPD.on)return;
+function spBegin(N,all,cpu){
+ if(SPD.on)return;SPD.cpu=cpu?1:0;SPD.lvl=+$('#spLvl').value||0;SPN[1]=SPD.cpu?'CPU':'P2';
  SPD.real={S,GW,GH};S=JSON.parse(JSON.stringify(S));SPD.on=1;SPD.run=0;SPD.N=N;SPD.all=all;
  S.ow={seed:Math.random()*1e9|0,disc:spAll(),land:spAll(),mon:spAll()};
  if(all)S.own=Array.from(new Set(S.own.concat(LIST.filter(c=>!c.bonus).map(c=>c.id))));
@@ -3398,7 +3437,7 @@ function spBarUp(){
  spBar.style.display='flex';
  spBar.innerHTML=`<b style="color:${c}">PLAYER ${w+1}</b>`
   +SPXN[w].map((k,i)=>`<label>${k} <select class="spbd" data-i="${i}" style="width:140px;font-size:12px;padding:2px;margin:0">${SPA.map(([v,n])=>`<option value="${v}"${SPBIND[w][i]==v?' selected':''}>${n}</option>`).join('')}</select></label>`).join('')+`<span style="flex:1"></span>`
-  +(w?`<button id="spBack">\u2039 Player 1</button><button id="spGo" class="go" style="width:auto;font-size:13px;padding:6px 14px">START RACE</button>`:`<button id="spGo" class="go" style="width:auto;font-size:13px;padding:6px 14px">PLAYER 1 READY \u203a</button>`)
+  +(w?`<button id="spBack">\u2039 Player 1</button><button id="spGo" class="go" style="width:auto;font-size:13px;padding:6px 14px">START RACE</button>`:`<button id="spGo" class="go" style="width:auto;font-size:13px;padding:6px 14px">${SPD.cpu?'START RACE vs CPU':'PLAYER 1 READY \u203a'}</button>`)
   +`<button id="spX">Quit</button>`;
  spBar.querySelectorAll('.spbd').forEach(el=>el.onchange=()=>{const i=+el.dataset.i,b=SPBIND[w],j=b.indexOf(el.value);if(el.value!='none'&&j>=0&&j!=i)b[j]=b[i];b[i]=el.value;spKeys();spBarUp()});
  $('#spX').onclick=()=>askBox('Quit Stellar Speedsters?','Your normal ship and progress are untouched.','Quit',spExit);
@@ -3412,17 +3451,17 @@ function spReady(){
  const w=SPD.who,items=S.items.slice();
  if(!items.some(i=>COMP[i.id]&&COMP[i.id].ctl)){alert('Your ship needs a cockpit to be flown.');return}
  SPD.items[w]=items;
- const go=()=>{if(w==0)spDesign(1);else spStartRace()},bad=spUnusable(items,w);
+ const go=()=>{if(w==0){if(SPD.cpu){SPD.items[1]=cpuShip(SPD.N);spStartRace()}else spDesign(1)}else spStartRace()},bad=spUnusable(items,w);
  if(bad)askBox('Dead weight on Player '+(w+1)+'\u2019s ship','These parts are not bound to any of your keys, so they will not work: '+bad+'.','Continue anyway',go);else go()}
 function spStartRace(){
  SPD.phase='race';SPD.seed=Math.random()*1e9|0;S.ow={seed:SPD.seed,disc:spAll(),land:spAll(),mon:spAll()};
  SPD.cps=spCourse(SPD.seed);
  SPD.prog=[0,0];SPD.split=[[],[]];SPD.fin=[null,null];SPD.res=[null,null];SPD.wr=[0,0];SPD.toast=[null,null];SPD.t=0;SPD.stuck=[0,0];SPD.dry=[0,0];SPD.top=[0,0];
- SPD.paused=0;SPD.endT=0;SPD.win=-1;SPD.hitCd=0;SPD.goT=0;SPD.keys=[{},{}];SPD.cd=4;
+ SPD.paused=0;SPD.endT=0;SPD.win=-1;SPD.hitCd=0;SPD.goT=0;SPD.keys=[{},{}];SPD.cd=4;SPD.ai=[null,null];
  spMake(0);spMake(1);spStartPos();spOut();
  SPD.run=1;spBar.style.display='none';
  $('#fly').classList.add('co','spd');resize();
- $('#hint').textContent='P1: '+SPKD[0]+'     P2: '+SPKD[1]+'     Esc: pause';
+ $('#hint').textContent=SPD.cpu?'P1: '+SPKD[0]+'     CPU ('+CPULV[SPD.lvl]+')     Esc: pause':'P1: '+SPKD[0]+'     P2: '+SPKD[1]+'     Esc: pause';
  SPD.last=performance.now();SPD.raf=requestAnimationFrame(spLoop)}
 function spResults(){
  if(!SPD.run)return;SPD.run=0;cancelAnimationFrame(SPD.raf);spPause(false);
@@ -3430,8 +3469,8 @@ function spResults(){
  else if(SPD.fin[0]!=null&&SPD.fin[1]!=null)w=SPD.fin[0]<=SPD.fin[1]?0:1;
  const f=p=>SPD.fin[p]!=null?spFmt(SPD.fin[p]):'DNF',sp=(p,i)=>SPD.split[p][i]!=null?spFmt(SPD.split[p][i]):'-';
  let rows='';for(let i=0;i<6;i++)rows+=`<tr><td>Checkpoint ${i+1}</td><td>${sp(0,i)}</td><td>${sp(1,i)}</td></tr>`;
- $('#res').innerHTML=`<div class="card"><h2 style="margin-top:0;color:${SPCOL[w]}">PLAYER ${w+1} WINS${SPD.fin[w]!=null?'':' (ahead on the course)'}</h2>
-<table class="sptab"><tr><th></th><th style="color:${SPCOL[0]}">PLAYER 1</th><th style="color:${SPCOL[1]}">PLAYER 2</th></tr>
+ $('#res').innerHTML=`<div class="card"><h2 style="margin-top:0;color:${SPCOL[w]}">${SPD.cpu&&w?'CPU':'PLAYER '+(w+1)} WINS${SPD.fin[w]!=null?'':' (ahead on the course)'}</h2>
+<table class="sptab"><tr><th></th><th style="color:${SPCOL[0]}">PLAYER 1</th><th style="color:${SPCOL[1]}">${SPD.cpu?"CPU":"PLAYER 2"}</th></tr>
 <tr><td><b>Finish time</b></td><td><b>${f(0)}</b></td><td><b>${f(1)}</b></td></tr>${rows}
 <tr><td>Checkpoints reached</td><td>${SPD.prog[0]}/6</td><td>${SPD.prog[1]}/6</td></tr>
 <tr><td>Wrecks</td><td>${SPD.wr[0]}</td><td>${SPD.wr[1]}</td></tr>
@@ -3446,10 +3485,127 @@ function spResults(){
 function spExit(){
  SPD.run=0;cancelAnimationFrame(SPD.raf);spPause(false);
  if(!SPD.on)return;
- SPD.on=0;SPD.F=[null,null];SPD.W=[null,null];keys={};G=null;WLD=null;
+ SPD.on=0;SPD.cpu=0;SPN[1]='P2';SPD.F=[null,null];SPD.W=[null,null];keys={};G=null;WLD=null;
  S=SPD.real.S;GW=SPD.real.GW;GH=SPD.real.GH;SPD.real=null;
  document.body.classList.remove('spd');spBar.style.display='none';
  SM.sel=[];SM.on=false;SM.mode=null;toBuild();try{drawB()}catch(e){}}
+
+const CPULV=['Easy','Normal','Hard'];
+// ===== Bio Nose (rocks, loot, mouse pointer) and Bio Maw (eats rocks and bullets) =====
+const NOSEM={fx:-1,fy:-1,t:-1e9};
+addEventListener('mousemove',e=>{const r=fc.getBoundingClientRect();if(!r.width||!r.height)return;NOSEM.fx=(e.clientX-r.left)/r.width;NOSEM.fy=(e.clientY-r.top)/r.height;NOSEM.t=performance.now()},true);
+function noseMouse(F){
+ if(SPD.on||F.coop)return null;
+ if(performance.now()-NOSEM.t>6000||NOSEM.fx<0||NOSEM.fx>1||NOSEM.fy<0||NOSEM.fy>1)return null;
+ const z=(1-.35*Math.min(1,(F.spd||0)/450))*(F.bz||1),w=fc.width,h=fc.height,x=F.x+(NOSEM.fx*w-w/2)/z,y=F.y+(NOSEM.fy*h-h/2)/z;
+ return{x,y,d:Math.hypot(x-F.x,y-F.y)}}
+const MAWFISHCAP=60;
+function mawStep(F,W,dt){
+ if(!F||F.end||!F.n||!(F.n.bmaw>0)||F.mawShut||!F.root||!F.root.alive||W.fish)return;
+ const nx=Math.sin(F.a),ny=-Math.cos(F.a);
+ for(const p of F.parts){if(!p.alive||!p.d.bmaw)continue;
+  const mx=p.wx+nx*16,my=p.wy+ny*16;
+  for(const b of W.eb||[]){if(b.k||b.l<=0)continue;if(Math.hypot(b.x-mx,b.y-my)<66){b.l=0;F.pt.push({x:b.x,y:b.y,vx:F.vx+rnd(-60,60),vy:F.vy+rnd(-60,60),l:.25,m:.25,c:'#ff8fb8',s:3})}}
+  p.mawCd=(p.mawCd||0)-dt;if(p.mawCd>0)continue;
+  let q=null,bd=1e9;for(const a of W.ast||[]){if(a.dead)continue;const d=Math.hypot(a.x-mx,a.y-my)-a.r;if(d<bd){bd=d;q=a}}
+  if(!q||bd>34)continue;
+  p.mawCd=.4;if(q.hp==null)q.hp=q.r*3;q.hp-=70;
+  for(let i=0;i<6;i++)F.pt.push({x:q.x+rnd(-q.r,q.r)*.6,y:q.y+rnd(-q.r,q.r)*.6,vx:rnd(-90,90),vy:rnd(-90,90),l:.35,m:.35,c:i%2?'#ff8fb8':'#cdbba0',s:rnd(2,4)});
+  if(q.hp<=0){q.dead=1;F.mined=(F.mined||0)+1;F.fuel=Math.min(F.fm,F.fuel+F.fm*.012*Math.max(1,q.r/18));
+   F.mawFish=F.mawFish||0;if(F.mawFish<MAWFISHCAP){const n=q.r>24?2:1;F.mawFish+=n;giveFish(F,n)}
+   burst(q.x,q.y,'#ff8fb8',14,150);try{SFX.play('pickup')}catch(e){}
+   W.ast=W.ast.filter(a=>!a.dead)}}}
+{const s4=step;step=function(dt){s4(dt);try{mawStep(G,WLD,dt)}catch(e){console.error(e)}}}
+
+// ===== Undo / Redo in the ship builder =====
+const UNDO={st:[],rd:[],last:null,ctx:'',max:80};
+function undoWatch(){
+ const b=$('#build');if(!b||!b.classList.contains('on'))return;
+ const c=SPD.on?'sp'+SPD.who:'main',s=JSON.stringify(S.items);
+ if(c!==UNDO.ctx||UNDO.last==null){UNDO.ctx=c;UNDO.st=[];UNDO.rd=[];UNDO.last=s;undoBtns();return}
+ if(s!==UNDO.last){UNDO.st.push(UNDO.last);if(UNDO.st.length>UNDO.max)UNDO.st.shift();UNDO.rd=[];UNDO.last=s;undoBtns()}}
+function undoApply(snap){const a=JSON.parse(snap);S.items.length=0;a.forEach(i=>S.items.push(i));UNDO.last=snap;SM.sel=[];save();stats();try{drawB()}catch(e){}undoBtns()}
+function doUndo(){undoWatch();if(!UNDO.st.length)return;UNDO.rd.push(UNDO.last);undoApply(UNDO.st.pop())}
+function doRedo(){undoWatch();if(!UNDO.rd.length)return;UNDO.st.push(UNDO.last);undoApply(UNDO.rd.pop())}
+function undoBtns(){const u=$('#undob'),r=$('#redob');if(u)u.disabled=!UNDO.st.length;if(r)r.disabled=!UNDO.rd.length}
+$('#undob').onclick=doUndo;$('#redob').onclick=doRedo;
+['mouseup','click','keyup','change','touchend'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(undoWatch,0),true));
+setInterval(undoWatch,400);
+addEventListener('keydown',e=>{
+ if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+ const b=$('#build');if(!b||!b.classList.contains('on'))return;
+ const t=e.target&&e.target.tagName;if(t=='INPUT'||t=='TEXTAREA'||t=='SELECT')return;
+ const k=(e.key||'').toLowerCase();
+ if(k=='z'){e.preventDefault();e.shiftKey?doRedo():doUndo()}else if(k=='y'){e.preventDefault();doRedo()}});
+undoBtns();
+
+// ===== Play CPU: a computer opponent for Stellar Speedsters =====
+SPD.cpu=0;SPD.lvl=1;SPD.ai=[null,null];SPD.pls=[];
+const CPUSK=[.6,.85,1],CPUT={f:.5,tw:1.2};
+function cpuShip(N){
+ const m=Math.floor((N-1)/2),it=[],put=(id,x,y)=>{if(x>=0&&y>=0&&x<N&&y<N)it.push({id,x,y})};
+ put('cockpit2',m,0);put('gyro2',m,1);
+ if(N<7){put('tank_m',m-1,2);put('tank_m',m,2);put('tank_m',m+1,2);put('nova',m,3);return it}
+ const wide=N>=11?2:N>=9?1:0;
+ for(let d=-wide;d<=wide;d++){put('tank_cryo',m+d,2);put('nova',m+d,5)}
+ if(N>=9){const o=wide+1;put('ovc',m-o,5);put('ovc',m-o,6);put('ovc',m+o,5);put('ovc',m+o,6)}
+ return it}
+function cpuDrive(p,F,W,dt){
+ const k=keys,A=SPD.ai[p]||(SPD.ai[p]={al:4,pk:0,pw:0,F:null});
+ if(A.F!==F){A.F=F;A.al=4;A.pk=0;A.pw=F.w||0}
+ k[B.thrust]=0;k[B.left]=0;k[B.right]=0;k[B.reverse]=0;
+ const cp=SPD.cps[SPD.prog[p]];
+ if(!cp||SPD.res[p]||!F.ctl||F.dead||(F.mini&&!F.mini.dock)||SPD.fin[p]!=null){A.pk=0;A.pw=F.w||0;return}
+ const sk=CPUSK[SPD.lvl]||.85,w=F.w||0;
+ if(A.pk){const ob=Math.abs(w-A.pw)/Math.max(dt,1e-3);A.al=A.al*.9+Math.min(80,Math.max(.5,ob))*.1}
+ // what the ship can do
+ let th=0,use=0;for(const q of F.parts){if(!q.alive||!q.d.eng||q.d.eng!='liquid')continue;th+=q.d.f*(q.blk==null?1:q.blk);use+=q.d.use}
+ th*=(1+.15*Math.min(4,F.n.ovc))*Math.pow(3,F.n.ncore)*(F.chm||1);
+ const am=Math.max(25,th/F.m),burn=use>0?F.fuel/use:0,dvr=am*burn*CPUT.f;
+ const nx=SPD.cps[SPD.prog[p]+1];let ax=cp.x,ay=cp.y;
+ if(nx){const ex=nx.x-cp.x,ey=nx.y-cp.y,el=Math.hypot(ex,ey)||1;ax+=ex/el*cp.r*.3;ay+=ey/el*cp.r*.3}
+ const gx=F.gsx||0,gy=F.gsy||0,sx=F.x,sy=F.y,rad=F.rad||12,gm=Math.hypot(gx,gy);
+ // planets: never fall into one, stay out of the thick air, and fly round any that block the straight line
+ const pls=W.pl.concat(SPD.pls);let det=false,esc=null,low=null;
+ for(const pl of pls){const rx=pl.x-sx,ry=pl.y-sy,D=Math.hypot(rx,ry)||1,R=pl.r+(pl.atm||0)*.8+150+rad;
+  const vr=(F.vx*rx+F.vy*ry)/D,alt=D-pl.r,stop=vr>0?vr*vr/(2*Math.max(20,.5*am-gm)):0,mg=alt-rad-60-stop;
+  if(mg<0&&(!low||mg<low.mg))low={mg,ux:-rx/D,uy:-ry/D};
+  if(D<R&&(!esc||D-R<esc.m))esc={pl,ux:-rx/D,uy:-ry/D,m:D-R,b:Math.max(0,Math.min(1,(D-pl.r)/(R-pl.r)))}}
+ if(esc){ // climb out of the thick air, leaning toward the target more and more as we rise
+  const tl=Math.hypot(ax-sx,ay-sy)||1,tdx=(ax-sx)/tl,tdy=(ay-sy)/tl,dr=tdx*esc.ux+tdy*esc.uy;
+  let qx=tdx-dr*esc.ux,qy=tdy-dr*esc.uy,ql=Math.hypot(qx,qy);if(ql<.05){qx=-esc.uy;qy=esc.ux;ql=1}qx/=ql;qy/=ql;
+  const b=esc.b*esc.b,vx0=esc.ux*(1-b)+qx*b*1.1,vy0=esc.uy*(1-b)+qy*b*1.1,vl=Math.hypot(vx0,vy0)||1;
+  ax=sx+vx0/vl*5000;ay=sy+vy0/vl*5000;det=true}
+ {const dx0=ax-sx,dy0=ay-sy,L=Math.hypot(dx0,dy0)||1,ux0=dx0/L,uy0=dy0/L;let best=null;
+  for(const pl of pls){if(esc&&pl===esc.pl)continue;const rx=pl.x-sx,ry=pl.y-sy,D=Math.hypot(rx,ry)||1,R=pl.r+(pl.atm||0)*.8+150+rad,t=rx*ux0+ry*uy0;
+   if(t<=0||t>L+R)continue;if(Math.abs(rx*uy0-ry*ux0)<R*1.05&&(!best||t<best.t))best={t,D,R,rx,ry}}
+  if(best){const cr=best.rx*uy0-best.ry*ux0,sg=Math.abs(cr)<40?((nx&&((nx.x-cp.x)*uy0-(nx.y-cp.y)*ux0)<0)?-1:1):(cr>0?1:-1),
+    be=sg*Math.asin(Math.min(.97,best.R*1.08/Math.max(best.D,best.R*1.1))),px=best.rx/best.D,py=best.ry/best.D,
+    tdx=px*Math.cos(be)-py*Math.sin(be),tdy=px*Math.sin(be)+py*Math.cos(be),ln=Math.max(2500,Math.min(L,best.D));
+   ax=sx+tdx*ln;ay=sy+tdy*ln;det=true}}
+ const dx=ax-sx,dy=ay-sy,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;
+ // speed plan: as fast as the fuel allows, slower into sharp corners, slow enough to bend round planets
+ const turns=Math.max(0,5-SPD.prog[p]);let vcap=Math.max(150,Math.min(4000,dvr/(1+CPUT.tw*turns))*sk),vpass=vcap;
+ if(det)vpass=vcap*.7;else if(nx){const ex=nx.x-cp.x,ey=nx.y-cp.y,el=Math.hypot(ex,ey)||1,cs=(ux*ex+uy*ey)/el;vpass=vcap*Math.max(.35,Math.min(1,.35+.65*(cs+1)/2))}
+ if(esc)vcap=Math.min(vcap,500+am*.8);
+ const vdes=Math.min(vcap,Math.sqrt(vpass*vpass+2*.55*am*Math.max(0,dist-(det?0:cp.r*.7))));
+ let tx=(ux*vdes-F.vx)*2.2-gx,ty=(uy*vdes-F.vy)*2.2-gy,panic=false;
+ // dodge asteroids that are going to hit
+ for(const a of W.ast||[]){if(a.dead)continue;const rx=a.x-sx,ry=a.y-sy,D=Math.hypot(rx,ry);if(D>1800+rad*2)continue;
+  const rvx=a.vx-F.vx,rvy=a.vy-F.vy,vv=rvx*rvx+rvy*rvy||1,tc=-(rx*rvx+ry*rvy)/vv;if(tc<0||tc>3.2)continue;
+  const mx=rx+rvx*tc,my=ry+rvy*tc,md=Math.hypot(mx,my);if(md>a.r+rad+80)continue;
+  const rl=Math.sqrt(vv);let qx,qy;if(md>4){qx=-mx/md;qy=-my/md}else{qx=-rvy/rl;qy=rvx/rl}
+  const urg=1-tc/3.2;tx+=qx*am*.9*urg;ty+=qy*am*.9*urg}
+ if(low){tx=low.ux*am;ty=low.uy*am;panic=true}
+ const tm=Math.hypot(tx,ty);if(tm<1e-3)return;
+ let ang=Math.atan2(tx,-ty);
+ if(SPD.lvl==0)ang+=.16*Math.sin(F.t*.9+p);
+ const e=wrapA(ang-F.a),al=Math.max(.8,A.al);
+ const stop=w*Math.abs(w)/(2*al),err=e-stop,dead=Math.max(.025,al*dt*dt*1.5);
+ let rot=0;if(err>dead){k[B.right]=1;rot=1}else if(err<-dead){k[B.left]=1;rot=-1}
+ A.pk=rot;A.pw=w;
+ const al2=Math.cos(e),need=tm/am;
+ if(al2>(panic?.3:.82)&&need>.07&&F.fuel>.3){F.thr=Math.max(.12,Math.min(1,need))*(SPD.lvl==0?.85:1);k[B.thrust]=1}}
 
 // ---------- INIT ----------
 {const st=document.createElement('style');st.textContent='#p2tog{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:44px;height:24px;margin:0;padding:0;border:0;border-radius:12px;background:#3a4266;cursor:pointer;transition:background .2s}#p2tog::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}#p2tog:checked{background:#5fd4ff}#p2tog:checked::after{transform:translateX(20px)}#p2tog:focus-visible{outline:2px solid #fff;outline-offset:2px}body.p2 :is(#msel,#paxinfo,#launch,#owgo,#owinfo,#skrun),body:not(.p2) :is(#owco,#coinfo,#spgo,#spinfo),body.spd :is(#p2row,#skrun){display:none!important}';document.head.appendChild(st);
