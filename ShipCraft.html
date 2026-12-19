@@ -1244,6 +1244,37 @@ function helpHTML(){const K=kl,sec=(id,title,body)=>'<details data-h="'+id+'"'+(
  +sec('sp','Stellar Speedsters',"<ul><li>Press STELLAR SPEEDSTERS in the builder for a 2 player race, or press Play CPU to design your own racer and race the computer (Easy, Normal or Hard).</li><li>Each player designs a ship on the same square grid. Player 1 may only use W A S D Q E X, player 2 only I J K L U O and comma.</li><li>Parts that need other keys (wheels, pistons, parachutes, brakes) will not work, so design around your keys.</li><li>Race split screen through an open galaxy to hit 6 checkpoints first. Ships collide. If you wreck, you respawn at your last checkpoint.</li><li>Your normal save is never changed by this mode.</li><li>If either player has a Dev Hull, both players lose all graphics and see the raw hit boxes and numbers.</li></ul>")
  +sec('cc','Co-op Fighters',"<ul><li>Turn on 2 player modes in the builder, then press CO-OP FIGHTERS. Same ship, same open world, but with more planets, enemy camps and endless waves.</li><li>Player 1 (left screen) flies with the normal keys. Player 2 (right screen) runs the weapons from a Star Fox style 3D view that looks where the ship points.</li><li>Player 2: move the mouse to aim, hold left click for guns, right click for missiles, middle click (or the comma key) for a Nova bomb once its meter is full. Arrow keys plus . and / work too, and a gamepad works (stick, trigger, bumper).</li><li>Auto-turrets switch off in co-op. Autocannons, lasers, arc coils and missile pods fire when Player 2 does. Every ship also has a free twin blaster and rocket tube.</li><li>Player 2 can only shoot what is in front of the ship, so Player 1 has to turn to face the enemies. The orange wedge on the left screen shows what Player 2 can see.</li><li>Destroyed enemies sometimes drop orbs: green patches the hull, blue refuels, gold gives the gunner Overdrive. Fly into them.</li><li>If your ship has wheels, the arrow keys drive them. Rebind the wheel keys in Settings if Player 2 wants the arrow keys.</li></ul>")
 +sec('s','Sound and settings',"<ul><li>Every part makes its own sound while it is working: engines, lasers, turrets, brakes and more.</li><li>Use the sliders above for volume, and the key binds above to change any control.</li></ul>")}
+// ---------- danger zone: resets with five confirmations each ----------
+const DZ={
+ ghosts:{ok:'Ghosts evicted',done:'Every ghost has been sent to the great garage in the sky. Your best stunt score survived, because it is stubborn.',
+  go(){S.rvg=[]},q:[
+  ['Reset ghosts?','You are about to delete your recorded Rover World runs.','Yes, delete them'],
+  ['They have feelings','Your past runs have names (Ghost 1, Ghost 2) and dreams (rolling downhill). Still sure?','They had a good run'],
+  ['Think of the wheels','Each ghost drove its heart out to be translucent. Do you really want to break up the band?','Yes, break it up'],
+  ['The ghosts are watching','This one is hovering behind you right now. Do not turn around. Are you sure?','I am not afraid'],
+  ['Final answer','Say yes and they will be gone. They will not haunt you. They will just stop being there.','Yes, begone ghosts']]},
+ shop:{ok:'Shop receipts shredded',done:'All purchases are gone and the shopkeeper is very confused. Your credits and fish were not refunded, and the shopkeeper is not discussing it.',
+  go(){S.own=LIST.filter(c=>!c.price).map(c=>c.id);S.pup={};S.skown=[];S.skon={};S.sku={};const ok=S.items.filter(i=>S.own.includes(i.id));S.items=ok.length?ok:[{id:'cockpit',x:2,y:0},{id:'hull',x:2,y:1}];applySkins()},q:[
+  ['Reset shop purchases?','Every part, skin and upgrade you bought will go back on the shelf.','Yes, undo shopping'],
+  ['Retail therapy','You worked hard for that wheel collection. It sparked joy. Sort of. Sure?','The joy is fading'],
+  ['No refunds','You will not get your credits or fish back. The shopkeeper has a sign. The sign is laminated.','I can read the sign'],
+  ['Your parts are scared','The Roll Cage Frame says it will not hold it against you, but its voice is shaking.','Be brave, frame'],
+  ['Really, truly final','After this, the shop forgets you ever shopped. It will say "Welcome, first time?" and mean it.','Welcome back, stranger']]},
+ missions:{ok:'Missions relocked',done:'Missions are locked again. Everything must be earned a second time, which builds character.',
+  go(){S.done=[];delete S.unl;S.mi=0},q:[
+  ['Reset mission locks?','This relocks every mission you unlocked and forgets which ones you finished.','Yes, relock them'],
+  ['Heroic deeds','You did all that work to unlock them. The checkmarks are very proud of you.','The checkmarks will cope'],
+  ['Reverse progress','Somewhere a version of you flew those missions flawlessly. That one is going away too.','Goodbye, other me'],
+  ['A moment of silence','Take it. The padlock icons are warming up and they love their job.','I have had my silence'],
+  ['The padlocks are ready','Last chance to leave the missions unlocked and the padlocks lonely.','Padlocks, do your thing']]},
+ all:{ok:'Everything is gone',done:'Your save has been wiped. Settings and key binds were spared, because even we have limits. The game will reload now.',
+  go(){const keep=S.set;for(const k of Object.keys(S))delete S[k];Object.assign(S,{cr:100,own:LIST.filter(c=>!c.price).map(c=>c.id),done:[],mi:0,seen:0,gi:0,items:[{id:'cockpit',x:2,y:0},{id:'hull',x:2,y:1},{id:'tank_s',x:2,y:2},{id:'solid',x:2,y:3}],ow:{seed:Math.random()*1e9|0,disc:{}},relics:{},skown:[],skon:{},sku:{},pup:{},fish:0,rvg:[]});if(keep)S.set=keep;save()},reload:1,q:[
+  ['Reset ALL progress?','This erases credits, parts, missions, relics, fish, ghosts and your discovered galaxy.','Yes, erase everything'],
+  ['Are you sure sure?','Not "sure", but SURE sure. The kind of sure you would put on a bumper sticker.','Sure sure'],
+  ['Your fish','Every fish you have collected will be released into the wild. They have not been told.','Swim free, little guys'],
+  ['The galaxy remembers','Every planet you found will go back to being undiscovered. They were just getting comfortable.','Sorry, planets'],
+  ['Point of no return','There is no undo. Your rocket will be a very small, very sad rocket again. Last chance.','Wipe it all']]}};
+function dangerRun(k,i){const d=DZ[k],q=d.q[i];askBox(q[0]+' ('+(i+1)+'/5)',q[1],q[2],()=>{if(i<4)dangerRun(k,i+1);else{d.go();save();pal&&pal();stats&&stats();askBox(d.ok,d.done,'OK',()=>{if(d.reload)location.reload();else settings()});if(d.reload)setTimeout(()=>location.reload(),9000)}})}
 function settings(sec){show('set');const s=S.set,y=$('#set').scrollTop;
  const sl=(k,l)=>'<div class="srow"><label>'+l+'</label><input type="range" min="0" max="100" value="'+Math.round(s[k]*100)+'" data-s="'+k+'"><b id="sv_'+k+'">'+Math.round(s[k]*100)+'%</b></div>';
  const ck=(k,l,d)=>'<div class="srow"><label>'+l+'<br><span class="dim">'+d+'</span></label><input type="checkbox" data-c="'+k+'"'+(s[k]?' checked':'')+'></div>';
@@ -1254,13 +1285,13 @@ function settings(sec){show('set');const s=S.set,y=$('#set').scrollTop;
   +'<h2>Display</h2>'+ck('gas','Gaslight Mode','Is it you, or is it the game? Your save is left alone, and Settings always works.')+ck('zen','Zenimet font','Replaces all text with the Zenimet font and draws flight text sharp instead of chunky and pixelated. The font has no symbols like - + % or arrows, so those still use the normal font.')
   +'<h2>Key binds</h2><p class="dim">Click an action, then press the new key. Esc cancels. If the key is already used, the two actions swap keys.</p><div class="kgrid">'
   +Object.keys(KEYNAME).map(a=>'<div class="srow krow"><label>'+KEYNAME[a]+'</label><button data-k="'+a+'"'+(rebind==a?' class="wait"':'')+'>'+(rebind==a?'Press a key…':kn(B[a]))+'</button></div>').join('')
-  +'</div><p><button data-reset="keys">Reset key binds</button> <button data-reset="all">Reset all settings</button></p><h2 id="sethelp">Help</h2><div id="helpbox">'+helpHTML()+'</div><button class="go" id="setBack" style="margin-top:12px">Back to builder</button></div>';
+  +'</div><p><button data-reset="keys">Reset key binds</button> <button data-reset="all">Reset all settings</button></p><h2>Danger zone</h2><p class="dim">Each reset asks five times, and you must say yes to every one. Settings and key binds are never touched.</p><div class="srow"><label>Reset ghosts<br><span class="dim">Deletes your recorded Rover World runs. Your best stunt score stays.</span></label><button data-danger="ghosts" style="border-color:#ff6b6b;color:#ff8e8e">Reset ghosts</button></div><div class="srow"><label>Reset shop purchases<br><span class="dim">Takes back every part, skin and upgrade you bought. No refunds.</span></label><button data-danger="shop" style="border-color:#ff6b6b;color:#ff8e8e">Reset shop purchases</button></div><div class="srow"><label>Reset mission locks<br><span class="dim">Relocks the missions and forgets which ones you finished.</span></label><button data-danger="missions" style="border-color:#ff6b6b;color:#ff8e8e">Reset mission locks</button></div><div class="srow"><label>Reset all progress<br><span class="dim">Wipes your whole save: credits, parts, missions, fish, relics and the galaxy.</span></label><button data-danger="all" style="border-color:#ff6b6b;color:#ff8e8e">Reset all progress</button></div><h2 id="sethelp">Help</h2><div id="helpbox">'+helpHTML()+'</div><button class="go" id="setBack" style="margin-top:12px">Back to builder</button></div>';
  $('#set').innerHTML=h;$('#set').scrollTop=y;if(sec=='help'){helpOpen.add('b');const hb=$('#sethelp');$('#helpbox details').open=true;hb.scrollIntoView()}}
 $('#set').addEventListener('toggle',e=>{const d=e.target.dataset&&e.target.dataset.h;if(d){e.target.open?helpOpen.add(d):helpOpen.delete(d)}},true);
 $('#bSet').onclick=()=>{rebind=null;settings()};
 $('#set').addEventListener('input',e=>{const t=e.target,k=t.dataset.s;if(k){S.set[k]=t.value/100;$('#sv_'+k).textContent=t.value+'%';save();SFX.vol()}});
 $('#set').addEventListener('change',e=>{const t=e.target;if(t.dataset.c){S.set[t.dataset.c]=t.checked?1:0;save();SFX.vol();applyUI()}else if(t.dataset.s){SFX.test({vol:'cannon',eng:'engine',fx:'boom'}[t.dataset.s])}});
-$('#set').addEventListener('click',e=>{const t=e.target;if(t.id=='setBack'){rebind=null;return toBuild()}
+$('#set').addEventListener('click',e=>{const t=e.target;if(t.dataset&&t.dataset.danger){dangerRun(t.dataset.danger,0);return}if(t.id=='setBack'){rebind=null;return toBuild()}
  if(t.dataset.t){SFX.test(t.dataset.t);return}
  if(t.dataset.k){rebind=rebind==t.dataset.k?null:t.dataset.k;settings();return}
  if(t.dataset.reset=='keys'){S.set.keys={};applyKeys();save();rebind=null;settings()}
@@ -3062,13 +3093,13 @@ function rvGhosts(c,F){const R=F.rs;if(!R||!R.gh)return;R.gh.forEach((g,gi)=>{co
   if(Math.hypot(x-F.x,y-F.y)>3000)return;c.save();c.translate(x,y);c.rotate(a);c.globalAlpha=done?.25:.45;c.fillStyle=col;c.strokeStyle=col;c.lineWidth=1.5;
   for(const p of g.parts){const w=p[3]*CELL,h=p[4]*CELL;c.fillRect(p[1]-w/2+1,p[2]-h/2+1,w-2,h-2)}c.globalAlpha=.9;c.restore();
   c.save();c.fillStyle=col;c.globalAlpha=.9;c.font='bold 12px "Courier New"';c.textAlign='center';c.fillText('GHOST '+(gi+1)+' · '+g.sc.toLocaleString()+(done?' (finished)':''),x,y-46);c.restore()})}
-function rvHud(){const F=G,W=WLD;if(!F||F.end||!W||!W.rv||!F.rs)return;const R=F.rs,c=fx;c.save();c.setTransform(1,0,0,1,0,0);c.textAlign='center';const cx=fc.width/2;
- c.font='bold 20px "Courier New"';c.fillStyle='#ffe96b';c.fillText('STUNTS '+R.sc.toLocaleString(),cx,86);
- c.font='bold 13px "Courier New"';c.fillStyle=R.mult>1?'#8ee07a':'#9aa';c.fillText('COMBO x'+R.mult.toFixed(1)+(R.mt>0?'':''),cx,104);
- if(R.mt>0){c.fillStyle='rgba(255,255,255,.2)';c.fillRect(cx-60,110,120,4);c.fillStyle='#8ee07a';c.fillRect(cx-60,110,120*Math.min(1,R.mt/7),4)}
- let y=134;c.font='bold 13px "Courier New"';for(const f of R.fl.slice(0,3)){c.globalAlpha=Math.min(1,f.t);c.fillStyle=f.bad?'#ff6b6b':'#fff';c.fillText(f.s,cx,y);y+=18}c.globalAlpha=1;
+function rvHud(){const F=G,W=WLD;if(!F||F.end||!W||!W.rv||!F.rs)return;const R=F.rs,c=fx,k=fc.width/Math.max(1,fc.getBoundingClientRect().width||fc.width),X=fc.width/k-18;c.save();c.setTransform(k,0,0,k,0,0);c.textAlign='right';
+ c.font='bold 20px "Courier New"';c.fillStyle='#ffe96b';c.fillText('STUNTS '+R.sc.toLocaleString(),X,84);
+ c.font='bold 13px "Courier New"';c.fillStyle=R.mult>1?'#8ee07a':'#9aa';c.fillText('COMBO x'+R.mult.toFixed(1),X,102);
+ if(R.mt>0){c.fillStyle='rgba(255,255,255,.2)';c.fillRect(X-120,108,120,4);c.fillStyle='#8ee07a';c.fillRect(X-120,108,120*Math.min(1,R.mt/7),4)}
+ let y=134;c.font='bold 13px "Courier New"';for(const f of R.fl.slice(0,3)){c.globalAlpha=Math.min(1,f.t);c.fillStyle=f.bad?'#ff6b6b':'#fff';c.fillText(f.s,X,y);y+=18}c.globalAlpha=1;
  const lead=R.gh.filter(g=>R.rt/RV_DT<g.smp.length/3).map(g=>{const i=Math.min(Math.floor(R.rt/RV_DT),g.smp.length/3-1);return g.smp[i*3]-F.x});
- if(lead.length){const m=lead.reduce((a,b)=>Math.abs(b)<Math.abs(a)?b:a);c.font='12px "Courier New"';c.fillStyle=m>0?'#ff9f9f':'#9dff9d';c.fillText('nearest ghost: '+Math.abs(Math.round(m/10))+'m '+(m>0?'ahead':'behind'),cx,y+4)}
+ if(lead.length){const m=lead.reduce((a,b)=>Math.abs(b)<Math.abs(a)?b:a);c.font='12px "Courier New"';c.fillStyle=m>0?'#ff9f9f':'#9dff9d';c.fillText('nearest ghost: '+Math.abs(Math.round(m/10))+'m '+(m>0?'ahead':'behind'),X,y+4)}
  c.restore()}
 {const dp2=drawPlanet;drawPlanet=function(c,p,F,vr){dp2(c,p,F,vr);if(p.terr)rvGhosts(c,F)};
  const s2=step;step=function(dt){s2(dt);if(G&&WLD&&WLD.rv){if(!G.end)rvStunt(G,WLD,dt);else rvFinish(G,WLD)}};
